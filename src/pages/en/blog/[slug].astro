@@ -1,0 +1,40 @@
+---
+import { getCollection, render } from "astro:content";
+import BlogLayout from "../../../layouts/BlogLayout.astro";
+import { blogPath, formatDate, publishedPosts, readingTime } from "../../../lib/blog";
+
+const all = await getCollection("blog");
+const posts = publishedPosts(all, "en");
+const translations = publishedPosts(all, "id");
+export async function getStaticPaths() {
+  const allPosts = await getCollection("blog");
+  return allPosts.filter((post) => !post.data.draft && post.data.lang === "en").map((post) => ({
+    params: { slug: post.data.slug },
+    props: { post },
+  }));
+}
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const translated = translations.find((item) => item.data.translationKey === post.data.translationKey);
+const related = posts.filter((item) => item.id !== post.id && (item.data.category === post.data.category || item.data.tags.some((tag) => post.data.tags.includes(tag)))).slice(0, 3);
+const minutes = readingTime(post.body ?? "");
+const canonical = `https://ivomahendra.github.io${blogPath("en", post.data.slug)}`;
+---
+<BlogLayout lang="en" title={post.data.seoTitle ?? `${post.data.title} — Ivo Mahendra`} description={post.data.seoDescription ?? post.data.description} canonical={canonical} alternates={{ en: canonical, id: translated ? `https://ivomahendra.github.io${blogPath("id", translated.data.slug)}` : undefined }} languageHref={translated ? blogPath("id", translated.data.slug) : "/id/blog/"} ogType="article" image={post.data.cover} publishedTime={post.data.pubDate} modifiedTime={post.data.updatedDate}>
+  <main class="article-main wrap">
+    <nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="/en/">Home</a><span>/</span><a href="/en/blog/">Blog</a><span>/</span><span>{post.data.category}</span></nav>
+    <header class="article-header">
+      <p class="eyebrow">{post.data.category}</p>
+      <h1>{post.data.title}</h1>
+      <p class="article-description">{post.data.description}</p>
+      <div class="article-byline"><span>{post.data.author}</span><span>{formatDate(post.data.pubDate, "en")}</span><span>{minutes} min read</span></div>
+    </header>
+    {post.data.cover && <figure class="article-cover"><img src={post.data.cover} alt={post.data.coverAlt ?? ""} /><figcaption>{post.data.coverAlt}</figcaption></figure>}
+    <div class="article-layout">
+      <aside class="article-toc"><p class="eyebrow">CONTENTS</p><ul>{headings.filter((heading) => heading.depth <= 3).map((heading) => <li class={`toc-depth-${heading.depth}`}><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ul></aside>
+      <article class="prose"><Content /></article>
+    </div>
+    <div class="article-tags">{post.data.tags.map((tag) => <span>#{tag}</span>)}</div>
+    {related.length > 0 && <section class="related-posts"><div class="section-top"><div><p class="eyebrow">KEEP READING</p><h2>Related articles<span class="accent">.</span></h2></div></div><div class="blog-grid">{related.map((item) => <article class="related-card"><p class="eyebrow">{item.data.category}</p><h3><a href={blogPath("en", item.data.slug)}>{item.data.title}</a></h3><p>{item.data.description}</p></article>)}</div></section>}
+  </main>
+</BlogLayout>

@@ -1,0 +1,22 @@
+---
+import type { BlogPost } from "../lib/blog";
+import { blogPath, formatDate, readingTime } from "../lib/blog";
+interface Props { post: BlogPost; lang: "id" | "en"; }
+const { post, lang } = Astro.props;
+const body = post.body ?? "";
+const minutes = readingTime(body);
+---
+<article class="blog-card">
+  <a class="blog-card-media" href={blogPath(lang, post.data.slug)} aria-label={post.data.title}>
+    {post.data.cover ? <img src={post.data.cover} alt={post.data.coverAlt ?? ""} loading="lazy" /> : <span class="blog-card-placeholder">IM<span>.</span></span>}
+  </a>
+  <div class="blog-card-content">
+    <div class="blog-meta"><span>{post.data.category}</span><span>{formatDate(post.data.pubDate, lang)}</span></div>
+    <h2><a href={blogPath(lang, post.data.slug)}>{post.data.title}</a></h2>
+    <p>{post.data.description}</p>
+    <div class="blog-card-bottom">
+      <span>{minutes} {lang === "id" ? "menit baca" : "min read"}</span>
+      <a class="text-link" href={blogPath(lang, post.data.slug)}>{lang === "id" ? "Baca artikel" : "Read article"} ↗</a>
+    </div>
+  </div>
+</article>
