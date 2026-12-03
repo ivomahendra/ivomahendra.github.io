@@ -1,0 +1,25 @@
+---
+const { lang = "id" } = Astro.props;
+---
+<div class="blog-search">
+  <label class="sr-only" for="blog-search-input">{lang === "id" ? "Cari artikel" : "Search articles"}</label>
+  <input id="blog-search-input" type="search" placeholder={lang === "id" ? "Cari judul, kategori, atau tag..." : "Search title, category, or tags..."} data-blog-search />
+  <span aria-live="polite" data-search-count></span>
+</div>
+<script>
+  const input = document.querySelector<HTMLInputElement>("[data-blog-search]");
+  const count = document.querySelector<HTMLElement>("[data-search-count]");
+  const cards = [...document.querySelectorAll<HTMLElement>("[data-searchable]")];
+  const update = () => {
+    const query = (input?.value ?? "").trim().toLocaleLowerCase();
+    let visible = 0;
+    cards.forEach((card) => {
+      const matches = !query || (card.dataset.searchable ?? "").toLocaleLowerCase().includes(query);
+      card.hidden = !matches;
+      if (matches) visible += 1;
+    });
+    if (count) count.textContent = `${visible} / ${cards.length}`;
+  };
+  input?.addEventListener("input", update);
+  update();
+</script>

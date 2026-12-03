@@ -1,0 +1,15 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import Header from "../components/Header.astro";
+import "../styles/blog.css";
+const { title, description, lang, canonical, alternates, languageHref, ogType = "website", image, publishedTime, modifiedTime } = Astro.props;
+---
+<BaseLayout title={title} description={description} lang={lang} canonical={canonical} alternates={alternates} ogType={ogType} image={image} publishedTime={publishedTime} modifiedTime={modifiedTime}>
+  <Header lang={lang} sectionLinks={false} languageHref={languageHref} />
+  <slot />
+  <footer class="site-footer wrap blog-footer">
+    <a class="wordmark" href={`/${lang}/`}>IM<span>.</span></a>
+    <a href={`/${lang}/blog/`}>Blog</a>
+    <span>© {new Date().getFullYear()} Ivo Mahendra</span>
+  </footer>
+</BaseLayout>

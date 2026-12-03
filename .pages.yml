@@ -1,0 +1,82 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: blog
+    label: Blog
+    type: collection
+    path: src/content/blog
+    filename: "{primary}.md"
+    view:
+      fields: [title, lang, pubDate, draft, category]
+      sort: [pubDate, title]
+    fields:
+      - name: title
+        label: Judul
+        type: string
+        required: true
+      - name: description
+        label: Ringkasan
+        type: text
+        required: true
+      - name: slug
+        label: URL slug
+        type: string
+        required: true
+      - name: lang
+        label: Bahasa
+        type: string
+        options:
+          values: [id, en]
+        required: true
+      - name: translationKey
+        label: Kunci terjemahan
+        type: string
+        required: true
+      - name: pubDate
+        label: Tanggal publikasi
+        type: date
+        required: true
+      - name: updatedDate
+        label: Tanggal pembaruan
+        type: date
+      - name: draft
+        label: Draft (tidak tampil di publik)
+        type: boolean
+        default: true
+      - name: category
+        label: Kategori
+        type: string
+        default: General
+      - name: tags
+        label: Tag
+        type: string
+        list: true
+      - name: cover
+        label: Gambar sampul
+        type: image
+      - name: coverAlt
+        label: Deskripsi gambar
+        type: string
+      - name: author
+        label: Penulis
+        type: string
+        default: Ivo Mahendra
+      - name: seoTitle
+        label: SEO title
+        type: string
+      - name: seoDescription
+        label: SEO description
+        type: text
+      - name: body
+        label: Isi artikel
+        type: rich-text
+    i18n:
+      default: id
+      locales: [id, en]
+      scheme: files
+      path:
+        type: filename
+        position: suffix
+        default: omit

@@ -1,0 +1,19 @@
+---
+import { getCollection } from "astro:content";
+import BlogLayout from "../../../layouts/BlogLayout.astro";
+import BlogCard from "../../../components/BlogCard.astro";
+import BlogSearch from "../../../components/BlogSearch.astro";
+import { publishedPosts } from "../../../lib/blog";
+const posts = publishedPosts(await getCollection("blog"), "en");
+---
+<BlogLayout lang="en" title="Blog — Ivo Mahendra" description="Notes, tutorials, and experiments about web development and software engineering." canonical="https://ivomahendra.github.io/en/blog/" alternates={{ id: "https://ivomahendra.github.io/id/blog/", en: "https://ivomahendra.github.io/en/blog/" }}>
+  <main class="blog-main wrap">
+    <section class="blog-heading">
+      <p class="eyebrow">WRITING / NOTES / EXPERIMENTS</p>
+      <h1>Notes & <span class="accent">Ideas.</span></h1>
+      <p>Sharing processes, lessons, and experiments in building technology.</p>
+    </section>
+    <BlogSearch lang="en" />
+    {posts.length ? <div class="blog-grid">{posts.map((post) => <div data-searchable={`${post.data.title} ${post.data.description} ${post.data.category} ${post.data.tags.join(" ")}`}><BlogCard post={post} lang="en" /></div>)}</div> : <div class="blog-empty"><p class="eyebrow">NO POSTS YET</p><h2>Articles are on the way.</h2><p>New content will appear here when published.</p></div>}
+  </main>
+</BlogLayout>
