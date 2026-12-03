@@ -1,19 +1,21 @@
 ---
-title: "Building a Local AI System"
-description: "An introductory note on building a local AI environment for software development."
-slug: "building-a-local-ai-system"
-lang: "en"
-translationKey: "building-local-ai"
+title: Building a Local AI System
+description: >-
+  An introductory note on building a local AI environment for software
+  development.
+slug: building-a-local-ai-system
+lang: en
+translationKey: building-local-ai
 pubDate: 2026-12-03
-draft: true
-category: "Artificial Intelligence"
+updatedDate: 2026-12-03
+draft: false
+category: Artificial Intelligence
 tags:
   - AI
   - Ollama
   - Local Development
-author: "Ivo Mahendra"
+author: Ivo Mahendra
 ---
-
 ## Why local AI?
 
 Running AI models locally provides greater control over the development environment, data, and experiments.
