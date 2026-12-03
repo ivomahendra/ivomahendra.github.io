@@ -8,7 +8,7 @@ lang: id
 translationKey: building-local-ai
 pubDate: 2026-12-03
 updatedDate: 2026-12-03
-draft: true
+draft: false
 category: Artificial Intelligence
 tags:
   - AI
