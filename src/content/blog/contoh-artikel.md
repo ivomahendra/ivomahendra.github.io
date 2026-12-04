@@ -20,7 +20,7 @@ tags:
   - Python
 author: Ivo Mahendra
 ---
-## Mengenal Ollama: Menjalankan Large Language Model Secara Lokal
+# Mengenal Ollama: Menjalankan Large Language Model Secara Lokal
 
 Ada satu hal yang cukup menarik dari perkembangan AI beberapa tahun terakhir. Dulu, kalau ingin menggunakan Large Language Model (LLM), kita biasanya bergantung pada layanan cloud melalui API. Sekarang, kita bisa menjalankan model bahasa langsung dari komputer sendiri.
 
