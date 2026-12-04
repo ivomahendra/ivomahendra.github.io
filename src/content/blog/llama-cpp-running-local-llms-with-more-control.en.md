@@ -9,7 +9,7 @@ lang: en
 translationKey: llama-cpp-local-inference
 pubDate: 2026-12-04
 updatedDate: 2026-12-04
-draft: true
+draft: false
 category: Artificial Intelligence
 cover: >-
   /uploads/Ilustrasi menjalankan Large Language Model secara lokal menggunakan
