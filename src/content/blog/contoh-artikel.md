@@ -9,7 +9,7 @@ lang: id
 translationKey: ollama-local-llm
 pubDate: 2026-12-04
 updatedDate: 2026-12-04
-draft: true
+draft: false
 category: Artificial Intelligence
 tags:
   - AI
