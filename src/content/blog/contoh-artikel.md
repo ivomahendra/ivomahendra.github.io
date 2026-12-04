@@ -19,12 +19,13 @@ tags:
   - AI Engineering
   - Python
 cover: /uploads/Ollama runtime for running large language models locally.jpeg
-coverAlt: Ollama runtime for running large language models locally
+coverAlt: Ollama sebagai runtime untuk menjalankan Large Language Model secara lokal
 author: Ivo Mahendra
-seoTitle: "Ollama Explained: Run Large Language Models Locally"
+seoTitle: "Mengenal Ollama: Menjalankan AI LLM Secara Lokal"
 seoDescription: >-
-  Explore Ollama, an open-source runtime for running local LLMs. Learn how it
-  works, its advantages, limitations, API integration, and alternatives.
+  Pelajari Ollama, runtime open source untuk menjalankan Large Language Model
+  secara lokal. Mengenal cara kerja, kelebihan, kekurangan, API, dan
+  alternatifnya.
 ---
 # Mengenal Ollama: Menjalankan Large Language Model Secara Lokal
 
