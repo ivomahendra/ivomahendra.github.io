@@ -1,16 +1,28 @@
 ---
 title: "LlamaIndex: Menghubungkan Dokumen dengan Jawaban AI yang Lebih Terarah"
-description: "Catatan developer tentang LlamaIndex untuk ingestion dokumen, indexing, retrieval, dan RAG, serta relevansinya dengan Telegram RAG Assistant."
+description: >-
+  Catatan developer tentang LlamaIndex untuk ingestion dokumen, indexing,
+  retrieval, dan RAG, serta relevansinya dengan Telegram RAG Assistant.
 slug: mengenal-llamaindex
 lang: id
 translationKey: llamaindex-data-framework-for-rag
 pubDate: 2026-12-14
-draft: true
+updatedDate: 2026-12-14
+draft: false
 category: Artificial Intelligence
-tags: [LlamaIndex, RAG, Vector Database, Embeddings, Python]
+tags:
+  - LlamaIndex
+  - RAG
+  - Vector Database
+  - Embeddings
+  - Python
+cover: "/uploads/LlamaIndex: Connecting Documents to More Grounded AI Answers.jpeg"
+coverAlt: "LlamaIndex: Menghubungkan Dokumen dengan Jawaban AI yang Lebih Terarah"
 author: Ivo Mahendra
 seoTitle: "Mengenal LlamaIndex: Framework Data untuk RAG"
-seoDescription: "Pelajari LlamaIndex untuk memuat dokumen, indexing, retrieval, dan aplikasi RAG dari sudut pandang proyek AI lokal."
+seoDescription: >-
+  Pelajari LlamaIndex untuk memuat dokumen, indexing, retrieval, dan aplikasi
+  RAG dari sudut pandang proyek AI lokal.
 ---
 # LlamaIndex: Menghubungkan Dokumen dengan Jawaban AI yang Lebih Terarah
 
@@ -61,13 +73,13 @@ pip install llama-index
 \`\`\`
 
 \`\`\`python
-from llama_index.core import VectorStoreIndex, SimpleDirectoryReader
+from llama\_index.core import VectorStoreIndex, SimpleDirectoryReader
 
-documents = SimpleDirectoryReader("./knowledge").load_data()
-index = VectorStoreIndex.from_documents(documents)
+documents = SimpleDirectoryReader("./knowledge").load\_data()
+index = VectorStoreIndex.from\_documents(documents)
 
-query_engine = index.as_query_engine()
-response = query_engine.query("Apa inti pembahasan dari dokumen ini?")
+query\_engine = index.as\_query\_engine()
+response = query\_engine.query("Apa inti pembahasan dari dokumen ini?")
 print(response)
 \`\`\`
 
@@ -114,5 +126,3 @@ Bagi developer yang sedang membangun sistem berbasis pengetahuan, memahami prose
 - [LlamaIndex: Loading data](https://developers.llamaindex.ai/python/framework/understanding/rag/loading/)
 - [LlamaIndex: Indexing](https://developers.llamaindex.ai/python/framework/module_guides/indexing/)
 - [Telegram RAG Assistant v2](https://github.com/ivomahendra/telegram-rag-assistant-v2)
-
-*Artikel ini berstatus draft. Contoh API perlu disesuaikan dengan versi LlamaIndex yang digunakan.*
