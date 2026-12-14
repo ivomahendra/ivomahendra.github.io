@@ -8,7 +8,7 @@ lang: id
 translationKey: langchain-llm-application-framework
 pubDate: 2026-12-14
 updatedDate: 2026-12-14
-draft: true
+draft: false
 category: Artificial Intelligence
 tags:
   - LangChain
