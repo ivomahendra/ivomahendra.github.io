@@ -2,11 +2,17 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Header from "../../components/Header.astro";
 import ProjectCard from "../../components/ProjectCard.astro";
+import FeaturedRepositoryCard from "../../components/FeaturedRepositoryCard.astro";
 import RepositoryList from "../../components/RepositoryList.astro";
 import { profile } from "../../data/profile";
 import { projects } from "../../data/projects";
+import repos from "../../data/github-repos.json";
 import { skillGroups } from "../../data/skills";
 const featured = projects.filter((project) => project.featured);
+const manuallyRepresented = new Set(featured.map((project) => project.slug.toLowerCase()));
+const autoFeatured = repos
+  .filter((repo) => repo.featured && !manuallyRepresented.has(repo.name.toLowerCase()))
+  .sort((a, b) => b.stars - a.stars || Number(b.ownerStarred) - Number(a.ownerStarred));
 ---
 <BaseLayout lang="id" title="Ivo Mahendra — Web Developer & Software Engineer" description={profile.summary.id}>
   <Header lang="id" />
@@ -43,8 +49,11 @@ const featured = projects.filter((project) => project.featured);
         <div><p class="eyebrow">02 / KARYA TERPILIH</p><h2>Selected projects<span class="accent">.</span></h2></div>
         <p class="muted section-note">Eksperimen, sistem, dan produk digital yang sedang saya bangun.</p>
       </div>
-      <div class="project-grid">{featured.map((project) => <ProjectCard project={project} lang="id" />)}</div>
-      <p class="disclaimer">Catatan: status dan detail proyek pada versi awal ini merupakan draft yang perlu diverifikasi sebelum dianggap sebagai studi kasus final.</p>
+      <div class="project-grid">
+        {featured.map((project) => <ProjectCard project={project} lang="id" />)}
+        {autoFeatured.map((repo) => <FeaturedRepositoryCard repo={repo} lang="id" />)}
+      </div>
+      <p class="disclaimer">Proyek GitHub otomatis ditambahkan ke daftar unggulan ketika memperoleh Stars dari komunitas atau diberi Star oleh pemilik akun. Repository fork, arsip, dan repository profil/portofolio dikecualikan.</p>
     </section>
 
     <RepositoryList lang="id" />
