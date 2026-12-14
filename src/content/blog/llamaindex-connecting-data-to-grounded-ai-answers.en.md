@@ -1,16 +1,28 @@
 ---
 title: "LlamaIndex: Connecting Documents to More Grounded AI Answers"
-description: "Developer notes on LlamaIndex for document ingestion, indexing, retrieval, and RAG, and how its concepts relate to Telegram RAG Assistant."
+description: >-
+  Developer notes on LlamaIndex for document ingestion, indexing, retrieval, and
+  RAG, and how its concepts relate to Telegram RAG Assistant.
 slug: getting-to-know-llamaindex
 lang: en
 translationKey: llamaindex-data-framework-for-rag
 pubDate: 2026-12-14
-draft: true
+updatedDate: 2026-12-14
+draft: false
 category: Artificial Intelligence
-tags: [LlamaIndex, RAG, Vector Database, Embeddings, Python]
+tags:
+  - LlamaIndex
+  - RAG
+  - Vector Database
+  - Embeddings
+  - Python
+cover: "/uploads/LlamaIndex: Connecting Documents to More Grounded AI Answers.jpeg"
+coverAlt: "LlamaIndex: Connecting Documents to More Grounded AI Answers"
 author: Ivo Mahendra
 seoTitle: "LlamaIndex: A Data Framework for RAG Applications"
-seoDescription: "Learn how LlamaIndex supports document loading, indexing, retrieval, and RAG from the perspective of a local AI project."
+seoDescription: >-
+  Learn how LlamaIndex supports document loading, indexing, retrieval, and RAG
+  from the perspective of a local AI project.
 ---
 # LlamaIndex: Connecting Documents to More Grounded AI Answers
 
@@ -61,13 +73,13 @@ pip install llama-index
 \`\`\`
 
 \`\`\`python
-from llama_index.core import VectorStoreIndex, SimpleDirectoryReader
+from llama\_index.core import VectorStoreIndex, SimpleDirectoryReader
 
-documents = SimpleDirectoryReader("./knowledge").load_data()
-index = VectorStoreIndex.from_documents(documents)
+documents = SimpleDirectoryReader("./knowledge").load\_data()
+index = VectorStoreIndex.from\_documents(documents)
 
-query_engine = index.as_query_engine()
-response = query_engine.query("What is the main point of this document?")
+query\_engine = index.as\_query\_engine()
+response = query\_engine.query("What is the main point of this document?")
 print(response)
 \`\`\`
 
@@ -114,5 +126,3 @@ For developers building knowledge-based systems, understanding this process matt
 - [LlamaIndex: Loading data](https://developers.llamaindex.ai/python/framework/understanding/rag/loading/)
 - [LlamaIndex: Indexing](https://developers.llamaindex.ai/python/framework/module_guides/indexing/)
 - [Telegram RAG Assistant v2](https://github.com/ivomahendra/telegram-rag-assistant-v2)
-
-*This article is a draft. API examples should be checked against the LlamaIndex version being used.*
