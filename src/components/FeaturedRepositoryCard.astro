@@ -1,0 +1,52 @@
+---
+const { repo, lang = "id" } = Astro.props;
+const reason = repo.featuredReason || [];
+const reasonLabel = [
+  reason.includes("community-stars") ? (lang === "id" ? "Star komunitas" : "Community stars") : null,
+  reason.includes("owner-starred") ? (lang === "id" ? "Disimpan pemilik" : "Owner starred") : null
+].filter(Boolean).join(" · ");
+const updated = new Date(repo.updatedAt).toLocaleDateString(lang === "id" ? "id-ID" : "en-US", {
+  year: "numeric", month: "short"
+});
+---
+<article class="project-card github-project-card" data-reveal>
+  <div class="project-cover github-project-cover">
+    <span class="project-index">{repo.language || "Open source"}</span>
+    <span class="status">GitHub project</span>
+    <span class="github-project-mark" aria-hidden="true">GH<span>↗</span></span>
+  </div>
+  <div class="project-body">
+    <div class="project-heading">
+      <h3>{repo.name}</h3>
+      <a class="arrow-link" href={repo.url} target="_blank" rel="noreferrer" aria-label={`Open ${repo.name} on GitHub`}>↗</a>
+    </div>
+    <p>{repo.description || (lang === "id" ? "Repository publik dalam pengembangan." : "Public repository under development.")}</p>
+    <p class="project-proof">{reasonLabel} · {lang === "id" ? "Diperbarui" : "Updated"} {updated}</p>
+    <ul class="tag-list">
+      {(repo.topics || []).slice(0, 4).map((topic) => <li>{topic}</li>)}
+      {repo.stars > 0 && <li>★ {repo.stars}</li>}
+      {repo.ownerStarred && <li>{lang === "id" ? "Star saya" : "My star"}</li>}
+    </ul>
+  </div>
+</article>
+<style>
+  .github-project-cover {
+    align-items: flex-start;
+    background:
+      radial-gradient(circle at 75% 28%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 38%),
+      linear-gradient(135deg, var(--surface-2), var(--bg));
+  }
+  .github-project-mark {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    color: var(--text);
+    font: 800 4.2rem/1 Manrope, sans-serif;
+    letter-spacing: -.12em;
+    opacity: .82;
+  }
+  .github-project-mark span { color: var(--accent); font-size: 2rem; vertical-align: top; }
+  .github-project-card .project-body > p { min-height: 62px; overflow-wrap: anywhere; }
+  .github-project-card .project-proof { min-height: 0 !important; }
+</style>
