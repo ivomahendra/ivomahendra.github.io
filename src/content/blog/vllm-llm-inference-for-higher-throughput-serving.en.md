@@ -1,16 +1,28 @@
 ---
 title: "vLLM: When Running an AI Model Becomes a Serving Problem"
-description: "My notes on vLLM as an LLM inference and serving engine, continuous batching, OpenAI-compatible APIs, and local AI deployment trade-offs."
+description: >-
+  My notes on vLLM as an LLM inference and serving engine, continuous batching,
+  OpenAI-compatible APIs, and local AI deployment trade-offs.
 slug: getting-to-know-vllm
 lang: en
 translationKey: vllm-llm-inference-serving
 pubDate: 2026-12-14
-draft: true
+updatedDate: 2026-12-14
+draft: false
 category: Artificial Intelligence
-tags: [vLLM, LLM, Inference, Model Serving, GPU]
+tags:
+  - vLLM
+  - LLM
+  - Inference
+  - Model Serving
+  - GPU
+cover: "/uploads/vLLM: Saat Menjalankan Model AI Berubah Menjadi Urusan Serving.jpeg"
+coverAlt: "vLLM: When Running an AI Model Becomes a Serving Problem"
 author: Ivo Mahendra
 seoTitle: "vLLM: Inference and Serving for Large Language Models"
-seoDescription: "Explore vLLM for LLM serving, continuous batching, OpenAI-compatible APIs, GPU requirements, and deployment trade-offs."
+seoDescription: >-
+  Explore vLLM for LLM serving, continuous batching, OpenAI-compatible APIs, GPU
+  requirements, and deployment trade-offs.
 ---
 # vLLM: When Running an AI Model Becomes a Serving Problem
 
@@ -57,7 +69,7 @@ The official documentation provides a command for running a model as a server. T
 vllm serve Qwen/Qwen2.5-1.5B-Instruct
 \`\`\`
 
-The quickstart describes the server running at http://localhost:8000 by default. The model must fit the device and be supported by the installed version.
+The quickstart describes the server running at [http://localhost:8000](http://localhost:8000) by default. The model must fit the device and be supported by the installed version.
 
 A Python application can communicate through an OpenAI client by changing the base URL:
 
@@ -65,18 +77,18 @@ A Python application can communicate through an OpenAI client by changing the ba
 from openai import OpenAI
 
 client = OpenAI(
-    base_url="http://localhost:8000/v1",
-    api_key="EMPTY",
+    base\_url="[http://localhost:8000/v1](http://localhost:8000/v1)",
+    api\_key="EMPTY",
 )
 
 response = client.chat.completions.create(
     model="Qwen/Qwen2.5-1.5B-Instruct",
-    messages=[
+    messages=\[
         {"role": "user", "content": "Explain the purpose of model serving."}
-    ],
+    \],
 )
 
-print(response.choices[0].message.content)
+print(response.choices\[0\].message.content)
 \`\`\`
 
 This demonstrates the request pattern, not a guarantee that every model or configuration will work immediately. Check the model name recognized by the server, chat template, supported parameters, and documentation for the vLLM version in use.
@@ -128,5 +140,3 @@ The right technology is not always the fastest one in a benchmark or the one get
 - [vLLM: OpenAI-compatible server](https://docs.vllm.ai/en/latest/serving/online_serving/openai_compatible_server/)
 - [vLLM GitHub repository](https://github.com/vllm-project/vllm)
 - [Telegram RAG Assistant v2](https://github.com/ivomahendra/telegram-rag-assistant-v2)
-
-*This article is a draft. Installation commands and deployment settings must be verified against the target hardware and vLLM version.*
