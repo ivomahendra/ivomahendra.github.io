@@ -23,7 +23,7 @@ const updated = new Date(repo.updatedAt).toLocaleDateString(lang === "id" ? "id-
     <p>{repo.description || (lang === "id" ? "Repository publik dalam pengembangan." : "Public repository under development.")}</p>
     <p class="project-proof">{reasonLabel} · {lang === "id" ? "Diperbarui" : "Updated"} {updated}</p>
     <ul class="tag-list">
-      {(repo.topics || []).slice(0, 4).map((topic) => <li>{topic}</li>)}
+      {(repo.topics || []).slice(0, 4).map((topic: string) => <li>{topic}</li>)}
       {repo.stars > 0 && <li>★ {repo.stars}</li>}
       {repo.ownerStarred && <li>{lang === "id" ? "Star saya" : "My star"}</li>}
     </ul>
