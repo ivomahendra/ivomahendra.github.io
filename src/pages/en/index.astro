@@ -2,11 +2,17 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Header from "../../components/Header.astro";
 import ProjectCard from "../../components/ProjectCard.astro";
+import FeaturedRepositoryCard from "../../components/FeaturedRepositoryCard.astro";
 import RepositoryList from "../../components/RepositoryList.astro";
 import { profile } from "../../data/profile";
 import { projects } from "../../data/projects";
+import repos from "../../data/github-repos.json";
 import { skillGroups } from "../../data/skills";
 const featured = projects.filter((project) => project.featured);
+const manuallyRepresented = new Set(featured.map((project) => project.slug.toLowerCase()));
+const autoFeatured = repos
+  .filter((repo) => repo.featured && !manuallyRepresented.has(repo.name.toLowerCase()))
+  .sort((a, b) => b.stars - a.stars || Number(b.ownerStarred) - Number(a.ownerStarred));
 ---
 <BaseLayout lang="en" title="Ivo Mahendra — Web Developer & Software Engineer" description={profile.summary.en}>
   <Header lang="en" />
@@ -38,8 +44,11 @@ const featured = projects.filter((project) => project.featured);
     </section>
     <section class="section wrap" id="projects">
       <div class="section-top"><div><p class="eyebrow">02 / SELECTED WORK</p><h2>Selected projects<span class="accent">.</span></h2></div><p class="muted section-note">Experiments, systems, and digital products I'm building.</p></div>
-      <div class="project-grid">{featured.map((project) => <ProjectCard project={project} lang="en" />)}</div>
-      <p class="disclaimer">Note: project statuses and details in this initial version are drafts and must be verified before publication as final case studies.</p>
+      <div class="project-grid">
+        {featured.map((project) => <ProjectCard project={project} lang="en" />)}
+        {autoFeatured.map((repo) => <FeaturedRepositoryCard repo={repo} lang="en" />)}
+      </div>
+      <p class="disclaimer">GitHub projects are automatically promoted when they receive community Stars or are starred by the account owner. Forks, archived repositories, and profile/portfolio repositories are excluded.</p>
     </section>
     <RepositoryList lang="en" />
     <section class="section wrap skills-section" id="skills">
