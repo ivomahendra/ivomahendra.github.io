@@ -1,16 +1,30 @@
 ---
 title: "LangChain: Menyusun Aplikasi LLM Tanpa Kehilangan Kendali atas Alurnya"
-description: "Catatan developer mengevaluasi LangChain untuk aplikasi LLM dan RAG, serta relevansinya dengan proyek Telegram RAG Assistant."
+description: >-
+  Catatan developer mengevaluasi LangChain untuk aplikasi LLM dan RAG, serta
+  relevansinya dengan proyek Telegram RAG Assistant.
 slug: mengenal-langchain
 lang: id
 translationKey: langchain-llm-application-framework
 pubDate: 2026-12-14
+updatedDate: 2026-12-14
 draft: true
 category: Artificial Intelligence
-tags: [LangChain, LLM, RAG, Python, AI Engineering]
+tags:
+  - LangChain
+  - LLM
+  - RAG
+  - Python
+  - AI Engineering
+cover: >-
+  /uploads/LangChain: Menyusun Aplikasi LLM Tanpa Kehilangan Kendali atas
+  Alurnya.jpeg
+coverAlt: "LangChain: Menyusun Aplikasi LLM Tanpa Kehilangan Kendali atas Alurnya"
 author: Ivo Mahendra
 seoTitle: "Mengenal LangChain: Framework untuk Aplikasi LLM dan RAG"
-seoDescription: "Evaluasi LangChain untuk aplikasi LLM, tool calling, dan RAG dari sudut pandang proyek AI lokal."
+seoDescription: >-
+  Evaluasi LangChain untuk aplikasi LLM, tool calling, dan RAG dari sudut
+  pandang proyek AI lokal.
 ---
 # LangChain: Menyusun Aplikasi LLM Tanpa Kehilangan Kendali atas Alurnya
 
@@ -46,7 +60,7 @@ ollama pull qwen3:4b
 \`\`\`
 
 \`\`\`python
-from langchain_ollama import ChatOllama
+from langchain\_ollama import ChatOllama
 
 model = ChatOllama(model="qwen3:4b", temperature=0.2)
 response = model.invoke("Jelaskan RAG dalam tiga kalimat.")
@@ -85,5 +99,3 @@ Buat saya, framework yang bagus bukan yang memiliki abstraksi paling banyak. Fra
 - [LangChain: Ollama integration](https://python.langchain.com/docs/integrations/chat/ollama/)
 - [LangChain: Retrieval](https://docs.langchain.com/oss/python/langchain/retrieval)
 - [Repository Telegram RAG Assistant v2](https://github.com/ivomahendra/telegram-rag-assistant-v2)
-
-*Artikel ini berstatus draft. Contoh dan API perlu diverifikasi kembali terhadap versi package yang dipilih sebelum dijadikan panduan implementasi produksi.*
