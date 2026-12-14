@@ -1,16 +1,30 @@
 ---
 title: "LangChain: Building LLM Applications Without Losing Control of the Workflow"
-description: "My developer notes on evaluating LangChain for LLM and RAG applications, including its trade-offs and relevance to Telegram RAG Assistant."
+description: >-
+  My developer notes on evaluating LangChain for LLM and RAG applications,
+  including its trade-offs and relevance to Telegram RAG Assistant.
 slug: getting-to-know-langchain
 lang: en
 translationKey: langchain-llm-application-framework
 pubDate: 2026-12-14
-draft: true
+updatedDate: 2026-12-14
+draft: false
 category: Artificial Intelligence
-tags: [LangChain, LLM, RAG, Python, AI Engineering]
+tags:
+  - LangChain
+  - LLM
+  - RAG
+  - Python
+  - AI Engineering
+cover: >-
+  /uploads/LangChain: Menyusun Aplikasi LLM Tanpa Kehilangan Kendali atas
+  Alurnya.jpeg
+coverAlt: "LangChain: Building LLM Applications Without Losing Control of the Workflow"
 author: Ivo Mahendra
 seoTitle: "LangChain: A Framework for LLM Applications and RAG"
-seoDescription: "Developer notes on evaluating LangChain for LLM applications, tool calling, and RAG in a local AI project."
+seoDescription: >-
+  Developer notes on evaluating LangChain for LLM applications, tool calling,
+  and RAG in a local AI project.
 ---
 # LangChain: Building LLM Applications Without Losing Control of the Workflow
 
