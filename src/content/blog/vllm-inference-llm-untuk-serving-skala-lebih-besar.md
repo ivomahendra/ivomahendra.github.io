@@ -1,16 +1,28 @@
 ---
 title: "vLLM: Saat Menjalankan Model AI Berubah Menjadi Urusan Serving"
-description: "Catatan tentang vLLM sebagai engine inference dan serving LLM, continuous batching, API kompatibel OpenAI, serta relevansinya untuk proyek AI lokal."
+description: >-
+  Catatan tentang vLLM sebagai engine inference dan serving LLM, continuous
+  batching, API kompatibel OpenAI, serta relevansinya untuk proyek AI lokal.
 slug: mengenal-vllm
 lang: id
 translationKey: vllm-llm-inference-serving
 pubDate: 2026-12-14
-draft: true
+updatedDate: 2026-12-14
+draft: false
 category: Artificial Intelligence
-tags: [vLLM, LLM, Inference, Model Serving, GPU]
+tags:
+  - vLLM
+  - LLM
+  - Inference
+  - Model Serving
+  - GPU
+cover: "/uploads/vLLM: Saat Menjalankan Model AI Berubah Menjadi Urusan Serving.jpeg"
+coverAlt: "vLLM: Saat Menjalankan Model AI Berubah Menjadi Urusan Serving"
 author: Ivo Mahendra
 seoTitle: "Mengenal vLLM: Inference dan Serving untuk LLM"
-seoDescription: "Pelajari vLLM untuk serving LLM, continuous batching, API kompatibel OpenAI, kebutuhan GPU, dan trade-off deployment."
+seoDescription: >-
+  Pelajari vLLM untuk serving LLM, continuous batching, API kompatibel OpenAI,
+  kebutuhan GPU, dan trade-off deployment.
 ---
 # vLLM: Saat Menjalankan Model AI Berubah Menjadi Urusan Serving
 
@@ -57,7 +69,7 @@ Dokumentasi resmi menyediakan perintah untuk menjalankan model sebagai server. C
 vllm serve Qwen/Qwen2.5-1.5B-Instruct
 \`\`\`
 
-Dokumentasi quickstart menyebut server berjalan di http://localhost:8000 secara default. Model harus sesuai dengan kapasitas perangkat dan versi yang digunakan.
+Dokumentasi quickstart menyebut server berjalan di [http://localhost:8000](http://localhost:8000) secara default. Model harus sesuai dengan kapasitas perangkat dan versi yang digunakan.
 
 Aplikasi Python dapat berkomunikasi melalui OpenAI client dengan mengubah base URL:
 
@@ -65,18 +77,18 @@ Aplikasi Python dapat berkomunikasi melalui OpenAI client dengan mengubah base U
 from openai import OpenAI
 
 client = OpenAI(
-    base_url="http://localhost:8000/v1",
-    api_key="EMPTY",
+    base\_url="[http://localhost:8000/v1](http://localhost:8000/v1)",
+    api\_key="EMPTY",
 )
 
 response = client.chat.completions.create(
     model="Qwen/Qwen2.5-1.5B-Instruct",
-    messages=[
+    messages=\[
         {"role": "user", "content": "Jelaskan fungsi model serving."}
-    ],
+    \],
 )
 
-print(response.choices[0].message.content)
+print(response.choices\[0\].message.content)
 \`\`\`
 
 Contoh ini memperlihatkan pola request, bukan jaminan setiap model atau konfigurasi langsung berjalan. Periksa nama model yang dikenali server, chat template, parameter yang didukung, dan dokumentasi versi vLLM yang digunakan.
@@ -128,5 +140,3 @@ Teknologi yang tepat bukan selalu yang paling cepat di benchmark atau paling ram
 - [vLLM: OpenAI-compatible server](https://docs.vllm.ai/en/latest/serving/online_serving/openai_compatible_server/)
 - [vLLM GitHub repository](https://github.com/vllm-project/vllm)
 - [Telegram RAG Assistant v2](https://github.com/ivomahendra/telegram-rag-assistant-v2)
-
-*Artikel ini berstatus draft. Perintah instalasi dan konfigurasi deployment harus diverifikasi terhadap hardware serta versi vLLM yang digunakan.*
