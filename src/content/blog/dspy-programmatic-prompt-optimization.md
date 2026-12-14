@@ -18,7 +18,7 @@ Prompt sering menjadi bagian aplikasi LLM yang paling sering berubah. Kita menge
 
 ## Apa itu DSPy?
 
-[D SPy](https://dspy.ai/) (DSPy) adalah framework untuk memprogram dan mengoptimalkan sistem yang menggunakan model bahasa. Developer mendefinisikan signature, module, dan metric. Optimizer dapat mencari konfigurasi instruksi atau demonstrasi yang lebih baik berdasarkan dataset serta skor yang kita sediakan.
+[DSPy](https://dspy.ai/) (DSPy) adalah framework untuk memprogram dan mengoptimalkan sistem yang menggunakan model bahasa. Developer mendefinisikan signature, module, dan metric. Optimizer dapat mencari konfigurasi instruksi atau demonstrasi yang lebih baik berdasarkan dataset serta skor yang kita sediakan.
 
 Tujuannya bukan membuat prompt otomatis selalu benar. DSPy membantu membuat proses iterasi lebih sistematis dan dapat diulang.
 
