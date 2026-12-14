@@ -6,8 +6,16 @@ import FeaturedRepositoryCard from "../../components/FeaturedRepositoryCard.astr
 import RepositoryList from "../../components/RepositoryList.astro";
 import { profile } from "../../data/profile";
 import { projects } from "../../data/projects";
-import repos from "../../data/github-repos.json";
+import reposData from "../../data/github-repos.json";
 import { skillGroups } from "../../data/skills";
+type GitHubRepo = {
+  name: string;
+  featured: boolean;
+  stars: number;
+  ownerStarred: boolean;
+  featuredReason: string[];
+};
+const repos = reposData as GitHubRepo[];
 const featured = projects.filter((project) => project.featured);
 const manuallyRepresented = new Set(featured.map((project) => project.slug.toLowerCase()));
 const autoFeatured = repos
