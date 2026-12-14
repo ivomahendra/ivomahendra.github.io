@@ -77,7 +77,7 @@ try {
     });
 
   await mkdir(dirname(output), { recursive: true });
-  await writeFile(output, `${JSON.stringify(normalized, null, 2)}\\n`);
+  await writeFile(output, `${JSON.stringify(normalized, null, 2)}\n`);
   const featuredCount = normalized.filter((repo) => repo.featured).length;
   console.log(`Synced ${normalized.length} public repositories; ${featuredCount} qualify as featured.`);
 } catch (error) {
@@ -87,7 +87,7 @@ try {
     console.error("Keeping the last known repository snapshot; failing this build to avoid publishing stale data.");
   } catch {
     await mkdir(dirname(output), { recursive: true });
-    await writeFile(output, "[]\\n");
+    await writeFile(output, "[]\n");
   }
   process.exitCode = 1;
 }
