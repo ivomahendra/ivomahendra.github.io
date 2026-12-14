@@ -18,7 +18,7 @@ Prompts are often among the most frequently changed parts of an LLM application.
 
 ## What is DSPy?
 
-[D SPy](https://dspy.ai/) (DSPy) is a framework for programming and optimizing systems that use language models. Developers define signatures, modules, and metrics. Optimizers can search for better instruction or demonstration configurations using a supplied dataset and scoring function.
+[DSPy](https://dspy.ai/) (DSPy) is a framework for programming and optimizing systems that use language models. Developers define signatures, modules, and metrics. Optimizers can search for better instruction or demonstration configurations using a supplied dataset and scoring function.
 
 The goal is not to make automatic prompts infallible. DSPy aims to make iteration more systematic and repeatable.
 
