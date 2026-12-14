@@ -60,7 +60,7 @@ ollama pull qwen3:4b
 \`\`\`
 
 \`\`\`python
-from langchain_ollama import ChatOllama
+from langchain\_ollama import ChatOllama
 
 model = ChatOllama(model="qwen3:4b", temperature=0.2)
 response = model.invoke("Explain RAG in three sentences.")
@@ -99,5 +99,3 @@ To me, a good framework is not the one with the most abstractions. It is the one
 - [LangChain: Ollama integration](https://python.langchain.com/docs/integrations/chat/ollama/)
 - [LangChain: Retrieval](https://docs.langchain.com/oss/python/langchain/retrieval)
 - [Telegram RAG Assistant v2 repository](https://github.com/ivomahendra/telegram-rag-assistant-v2)
-
-*This article is a draft. Examples and APIs should be checked against the selected package versions before production use.*
