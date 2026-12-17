@@ -62,6 +62,10 @@ Chroma can be practical for focused vector-search prototypes. PostgreSQL/pgvecto
 
 Compare top-k retrieval quality, metadata filtering, indexing time, query latency, persistence, backup, and operational simplicity. Use the same documents, embedding model, and questions. Document update patterns matter too: frequently changing data differs from a mostly static collection.
 
+## The vector store used by our project
+
+This project uses PostgreSQL with the pgvector extension for vector storage, not ChromaDB. We also combine vector search with PostgreSQL full-text search through RRF. ChromaDB is an interesting dedicated vector-store alternative, but it is not a dependency or service in our Telegram system.
+
 ## Conclusion
 
 ChromaDB is worth considering for experiments and applications with straightforward vector-store needs. For our project, pgvector remains the baseline. A migration should be supported by measurements rather than technology preference.
