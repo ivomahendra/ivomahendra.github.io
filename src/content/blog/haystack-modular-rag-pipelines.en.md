@@ -5,7 +5,7 @@ slug: getting-to-know-haystack
 lang: en
 translationKey: haystack-modular-rag-pipelines
 pubDate: 2026-12-14
-draft: true
+draft: false
 category: Artificial Intelligence
 tags: [Haystack, RAG, Search, Python, AI Engineering]
 author: Ivo Mahendra
