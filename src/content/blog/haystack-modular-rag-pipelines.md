@@ -56,6 +56,10 @@ Ini baru menunjukkan satu komponen. Pipeline lengkap perlu retriever dan generat
 
 Haystack menonjol dalam komposisi pipeline dan pemisahan tanggung jawab. Ini berguna untuk eksperimen RAG dengan beberapa strategi retrieval. Trade-off-nya, developer harus memahami ekosistem komponen dan menjaga kompatibilitas versi. Untuk aplikasi kecil, fungsi Python biasa mungkin lebih ringan. Framework juga tidak otomatis menjamin retrieval akurat.
 
+## Status RAG di proyek kita
+
+Kita sudah membangun pipeline RAG sendiri: dokumen dipecah menjadi chunk, embedding dibuat melalui Ollama, lalu disimpan dan dicari di PostgreSQL dengan pgvector. Retrieval menggabungkan pencarian vektor dan full-text search menggunakan Reciprocal Rank Fusion (RRF). Haystack belum digunakan; artikel ini membandingkan pendekatan framework dengan pipeline Python yang sudah kita rawat sendiri.
+
 ## Kesimpulan
 
 Saya melihat Haystack sebagai kandidat untuk membangun dan membandingkan pipeline RAG secara modular. Untuk proyek kita, adopsi masuk akal jika meningkatkan keterujian tanpa mengurangi kontrol terhadap database dan alur yang sudah berjalan.
