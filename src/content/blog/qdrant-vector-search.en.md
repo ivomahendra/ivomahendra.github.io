@@ -50,6 +50,10 @@ PostgreSQL integrates with relational data and SQL. Qdrant separates vector sear
 
 I would measure recall@k, precision@k when relevance labels exist, latency, throughput, filtering, indexing time, and resource use. Similarity is not a source-credibility score. The system still needs document provenance and separate source-quality assessment.
 
+## Qdrant compared with our current stack
+
+Vector search currently runs in PostgreSQL/pgvector, alongside full-text search with results combined through RRF. We have not installed or used Qdrant. This discussion is an evaluation of an alternative in terms of operational needs, performance, backups, and added complexity—not a migration we have already made.
+
 ## Conclusion
 
 Qdrant is interesting when vector retrieval needs to operate as a dedicated service. For our project, PostgreSQL/pgvector remains the baseline. Qdrant should be selected only if tests show benefits worth the added complexity.
