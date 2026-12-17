@@ -60,6 +60,10 @@ Haystack stands out for pipeline composition and separation of responsibilities.
 
 We have built our own RAG pipeline: documents are chunked, embeddings are generated through Ollama, and data is stored and searched in PostgreSQL with pgvector. Retrieval combines vector search and full-text search using Reciprocal Rank Fusion (RRF). Haystack is not used; this article compares a framework-based approach with the Python pipeline we currently maintain.
 
+## Our project's RAG status
+
+We have built our own RAG pipeline: documents are chunked, embeddings are generated through Ollama, and data is stored and searched in PostgreSQL with pgvector. Retrieval combines vector search and full-text search using Reciprocal Rank Fusion (RRF). Haystack is not used; this article compares a framework-based approach with the Python pipeline we currently maintain.
+
 ## Conclusion
 
 I see Haystack as a candidate for building and comparing RAG pipelines modularly. For our project, adoption makes sense only if it improves testability without reducing control over the database and existing workflow.
