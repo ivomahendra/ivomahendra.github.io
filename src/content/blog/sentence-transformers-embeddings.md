@@ -5,7 +5,7 @@ slug: mengenal-sentence-transformers
 lang: id
 translationKey: sentence-transformers-embeddings
 pubDate: 2026-12-14
-draft: true
+draft: false
 category: Artificial Intelligence
 tags: [Sentence Transformers, Embeddings, Semantic Search, Python, RAG]
 author: Ivo Mahendra
