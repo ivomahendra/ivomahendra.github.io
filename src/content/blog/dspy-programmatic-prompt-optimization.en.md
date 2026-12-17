@@ -62,6 +62,10 @@ DSPy encourages structured experiments, explicit evaluation, and separation betw
 
 Prompts and generation flows are currently managed directly in our Python code and Ollama client. We do not use DSPy, its optimizers, or a dedicated prompt-optimization dataset. Before trying optimization, we need a baseline and test cases covering easy, ambiguous, difficult, and insufficient-context questions.
 
+## DSPy status in our project
+
+Prompts and generation flows are currently managed directly in our Python code and Ollama client. We do not use DSPy, its optimizers, or a dedicated prompt-optimization dataset. Before trying optimization, we need a baseline and test cases covering easy, ambiguous, difficult, and insufficient-context questions.
+
 ## Conclusion
 
 I see DSPy as a tool for developers who are beginning to treat prompts as part of software engineering. For our project, the first step remains building reliable test cases and a trustworthy baseline. Only then can programmatic optimization be evaluated fairly.
