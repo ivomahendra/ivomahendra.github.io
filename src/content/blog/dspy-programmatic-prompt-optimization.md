@@ -62,6 +62,10 @@ DSPy mendorong eksperimen terstruktur, evaluasi eksplisit, dan pemisahan definis
 
 Prompt dan alur generasi saat ini dikelola langsung di kode Python dan melalui client Ollama. Kita belum menggunakan DSPy, optimizer DSPy, atau dataset optimasi prompt khusus. Sebelum mencoba optimasi, kita perlu menyiapkan baseline dan kumpulan kasus uji yang mewakili pertanyaan mudah, ambigu, sulit, serta konteks yang tidak cukup.
 
+## Status DSPy di proyek kita
+
+Prompt dan alur generasi saat ini dikelola langsung di kode Python dan melalui client Ollama. Kita belum menggunakan DSPy, optimizer DSPy, atau dataset optimasi prompt khusus. Sebelum mencoba optimasi, kita perlu menyiapkan baseline dan kumpulan kasus uji yang mewakili pertanyaan mudah, ambigu, sulit, serta konteks yang tidak cukup.
+
 ## Kesimpulan
 
 Saya melihat DSPy sebagai alat bagi developer yang mulai memperlakukan prompt sebagai bagian dari rekayasa perangkat lunak. Untuk proyek kita, langkah pertama tetap membangun test case dan baseline yang dapat dipercaya. Setelah itu, optimasi programatik bisa dinilai secara adil.
