@@ -56,6 +56,10 @@ Metrik otomatis membantu membandingkan perubahan, tetapi penilaian berbasis LLM 
 
 Untuk aplikasi yang menampilkan sumber, validasi URL, tanggal, dan kualitas penerbit tetap perlu dilakukan terpisah.
 
+## Evaluasi RAG yang sudah dan belum kita lakukan
+
+Di proyek kita sudah ada pengujian otomatis berbasis pytest untuk bagian kode tertentu, tetapi Ragas belum digunakan dan kita belum memiliki benchmark RAG menyeluruh yang tervalidasi. Kita perlu memisahkan kualitas retrieval, ketepatan jawaban terhadap konteks, dan kredibilitas sumber. Ragas dapat dievaluasi setelah dataset pertanyaan dan penilaian manual sebagai baseline tersedia.
+
 ## Kesimpulan
 
 Ragas mengingatkan bahwa RAG harus diuji sebagai sistem, bukan dinilai dari satu output. Untuk Telegram RAG Assistant v2, evaluasi retrieval dan faithfulness dapat menjadi bagian dari stabilisasi sebelum menambah framework baru.
