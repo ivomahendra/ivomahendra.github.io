@@ -58,6 +58,10 @@ LiteLLM is interesting for unifying provider access, routing, fallback, and obse
 
 The application currently calls Ollama's local API directly through an HTTP client built with httpx. Chat and embedding models are configured for Ollama; LiteLLM is not an intermediary layer, and we do not route across multiple providers through LiteLLM. This article therefore discusses LiteLLM as an architectural option, not part of the active stack.
 
+## Model integration status in our project
+
+The application currently calls Ollama's local API directly through an HTTP client built with httpx. Chat and embedding models are configured for Ollama; LiteLLM is not an intermediary layer, and we do not route across multiple providers through LiteLLM. This article therefore discusses LiteLLM as an architectural option, not part of the active stack.
+
 ## Conclusion
 
 LiteLLM makes sense when provider integration complexity becomes a problem of its own. While our project is focused on stabilizing Ollama, adding a gateway may not provide immediate value. I would keep the integration simple until multi-provider routing becomes a real requirement.
