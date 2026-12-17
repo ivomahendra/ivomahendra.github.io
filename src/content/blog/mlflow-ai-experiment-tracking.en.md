@@ -56,6 +56,10 @@ The metric value is illustrative, not a result from our project. Real experiment
 
 MLflow makes experiments traceable, comparable, and documented. However, a tracking platform requires storage, configuration, and disciplined logging. If important parameters are omitted, run history remains incomplete. MLflow also cannot decide whether selected metrics measure the right kind of quality.
 
+## Experiment tracking in our project
+
+We do not use MLflow. Experiments and technical decisions are currently recorded in project documentation, while code tests use pytest. There is no centralized run tracking that automatically links model parameters, retrieval settings, metrics, artifacts, and commits. MLflow becomes more useful once experiments are regular and the evaluation dataset is consistent.
+
 ## Conclusion
 
 MLflow is useful when AI development becomes driven by measurable experiments. For Telegram RAG Assistant v2, the most important foundation is still a good evaluation dataset and appropriate metrics. MLflow can preserve experiment history so technical decisions are not based only on memory.
