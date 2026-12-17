@@ -54,6 +54,10 @@ Pastikan model tersedia di Ollama dan periksa konfigurasi sesuai versi LiteLLM. 
 
 LiteLLM menarik untuk menyatukan akses provider, routing, fallback, dan observability pada sistem multi-model. Di sisi lain, gateway menjadi komponen kritis yang harus diamankan dan dimonitor. Fallback juga harus dirancang agar data sensitif tidak dikirim ke provider yang tidak diizinkan.
 
+## Status integrasi model di proyek kita
+
+Aplikasi saat ini memanggil API lokal Ollama secara langsung melalui client HTTP berbasis httpx. Model chat dan embedding dikonfigurasi untuk Ollama; LiteLLM belum menjadi lapisan perantara dan kita belum menjalankan routing multi-provider melalui LiteLLM. Karena itu, pembahasan LiteLLM di artikel ini adalah opsi arsitektur, bukan bagian dari stack aktif.
+
 ## Kesimpulan
 
 LiteLLM masuk akal ketika kompleksitas integrasi provider mulai menjadi masalah tersendiri. Selama proyek kita fokus menstabilkan Ollama, menambah gateway belum tentu memberi manfaat langsung. Saya lebih memilih integrasi sederhana sampai ada kebutuhan routing multi-provider.
