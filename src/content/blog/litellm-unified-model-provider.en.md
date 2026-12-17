@@ -54,6 +54,10 @@ Make sure the model is available in Ollama and check settings for your LiteLLM v
 
 LiteLLM is interesting for unifying provider access, routing, fallback, and observability in multi-model systems. On the other hand, the gateway becomes a critical component that must be secured and monitored. Fallback behavior must be designed so sensitive data is not sent to an unapproved provider.
 
+## Model integration status in our project
+
+The application currently calls Ollama's local API directly through an HTTP client built with httpx. Chat and embedding models are configured for Ollama; LiteLLM is not an intermediary layer, and we do not route across multiple providers through LiteLLM. This article therefore discusses LiteLLM as an architectural option, not part of the active stack.
+
 ## Conclusion
 
 LiteLLM makes sense when provider integration complexity becomes a problem of its own. While our project is focused on stabilizing Ollama, adding a gateway may not provide immediate value. I would keep the integration simple until multi-provider routing becomes a real requirement.
