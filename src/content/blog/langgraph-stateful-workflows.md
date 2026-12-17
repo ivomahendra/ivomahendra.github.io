@@ -5,7 +5,7 @@ slug: mengenal-langgraph
 lang: id
 translationKey: langgraph-stateful-workflows
 pubDate: 2026-12-14
-draft: true
+draft: false
 category: Artificial Intelligence
 tags: [LangGraph, LLM, Agentic Workflow, Python, AI Engineering]
 author: Ivo Mahendra
