@@ -5,7 +5,7 @@ slug: getting-to-know-dspy
 lang: en
 translationKey: dspy-programmatic-prompt-optimization
 pubDate: 2026-12-14
-draft: true
+draft: false
 category: Artificial Intelligence
 tags: [DSPy, Prompt Engineering, LLM, Python, AI Engineering]
 author: Ivo Mahendra
