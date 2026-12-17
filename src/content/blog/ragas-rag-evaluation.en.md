@@ -56,6 +56,10 @@ Automated metrics help compare changes, but LLM-based judges can be wrong, biase
 
 For applications that display sources, URL validation, dates, and publisher quality still need separate checks.
 
+## RAG evaluation: what we have and what we do not
+
+Our project has automated pytest tests for selected code paths, but it does not use Ragas and does not yet have a validated end-to-end RAG benchmark. We need to distinguish retrieval quality, answer faithfulness to context, and source credibility. Ragas can be evaluated once we have a question dataset and a manual-review baseline.
+
 ## Conclusion
 
 Ragas reminds us that RAG must be tested as a system, not judged by one output. For Telegram RAG Assistant v2, retrieval and faithfulness evaluation can be part of stabilization before adding another framework.
