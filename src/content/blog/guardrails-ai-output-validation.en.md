@@ -59,6 +59,10 @@ Guardrails AI can help organize validators, output checks, and correction workfl
 
 Security still requires access controls, input sanitization, tool restrictions, and adversarial testing.
 
+## Validation already present in our project
+
+We do not use the Guardrails AI framework. However, our Ollama client explicitly handles incomplete generations, including responses that do not report `done` or stop because of a length limit. This is a reliability check at the model-integration level, not comprehensive factual validation. Structured-output and source-grounding checks still need to be designed and tested separately.
+
 ## Conclusion
 
 Guardrails AI is worth evaluating when LLM output validation becomes a significant part of application logic. For our project, clear output contracts and tests should come first. A framework manages rules; it does not replace security design.
