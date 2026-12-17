@@ -6,5 +6,5 @@ export default defineConfig({
   output: "static",
   trailingSlash: "always",
   build: { format: "directory" },
-  integrations: [sitemap({ prefix: "portfolio-" })],
+  integrations: [sitemap({ filenameBase: "portfolio" })],
 });
