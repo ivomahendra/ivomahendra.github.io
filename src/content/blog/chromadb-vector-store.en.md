@@ -5,7 +5,7 @@ slug: getting-to-know-chromadb
 lang: en
 translationKey: chromadb-vector-store
 pubDate: 2026-12-14
-draft: true
+draft: false
 category: Artificial Intelligence
 tags: [ChromaDB, Vector Database, Embeddings, RAG, Python]
 author: Ivo Mahendra
