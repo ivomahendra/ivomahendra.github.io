@@ -59,6 +59,10 @@ Guardrails AI dapat membantu mengorganisasi validator, pemeriksaan output, dan a
 
 Keamanan tetap membutuhkan kontrol akses, sanitasi input, pembatasan tool, dan pengujian adversarial.
 
+## Validasi yang sudah ada di proyek kita
+
+Kita belum menggunakan framework Guardrails AI. Namun, client Ollama sudah memiliki penanganan eksplisit untuk generasi yang tidak selesai, termasuk kondisi respons belum menandai `done` atau berhenti karena batas panjang. Itu adalah pemeriksaan keandalan pada level integrasi model, bukan validasi fakta menyeluruh. Validasi struktur dan dukungan sumber tetap perlu dirancang serta diuji secara terpisah.
+
 ## Kesimpulan
 
 Guardrails AI layak dievaluasi ketika validasi output menjadi bagian besar logika aplikasi. Untuk proyek kita, kontrak output dan test yang jelas harus dibangun terlebih dahulu. Framework hanyalah alat untuk mengelola aturan, bukan pengganti desain keamanan.
