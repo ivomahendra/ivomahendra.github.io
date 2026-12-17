@@ -5,7 +5,7 @@ slug: getting-to-know-qdrant
 lang: en
 translationKey: qdrant-vector-search
 pubDate: 2026-12-14
-draft: true
+draft: false
 category: Artificial Intelligence
 tags: [Qdrant, Vector Database, Semantic Search, RAG, Python]
 author: Ivo Mahendra
