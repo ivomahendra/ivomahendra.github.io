@@ -61,6 +61,10 @@ This only illustrates graph structure, not a production agent. Real implementati
 
 LangGraph is interesting when workflows have branches, loops, shared state, or resumable steps. On the other hand, graphs introduce concepts developers must understand. Ordinary Python functions may be easier to maintain for a simple pipeline. Oversized state can also make testing harder.
 
+## Where our project stands
+
+Our Telegram, memory, RAG, and web-research flows are currently orchestrated by the project's own Python code. We do not use LangGraph or represent the workflow as a graph. LangGraph is therefore an option we are exploring, not a technology currently running in the bot.
+
 ## Conclusion
 
 I see LangGraph as a tool for orchestration problems, not a required component of every LLM application. In our project, its value should be tested only when branching workflows become difficult to manage with the current structure.
