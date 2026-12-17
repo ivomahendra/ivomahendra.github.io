@@ -62,6 +62,10 @@ Chroma praktis untuk prototipe vector search yang fokus. PostgreSQL/pgvector ter
 
 Bandingkan kualitas top-k retrieval, filtering metadata, waktu indexing, latency query, persistensi, backup, dan kemudahan operasional. Gunakan dokumen, embedding model, serta pertanyaan yang sama. Pola update dokumen juga penting karena workload yang sering berubah berbeda dari koleksi statis.
 
+## Vector store yang dipakai proyek kita
+
+Untuk penyimpanan vektor, proyek ini menggunakan PostgreSQL dengan ekstensi pgvector, bukan ChromaDB. Kita juga menggabungkan vector search dengan PostgreSQL full-text search melalui RRF. ChromaDB menarik untuk dibandingkan sebagai vector store khusus, tetapi belum menjadi dependency atau layanan di sistem Telegram kita.
+
 ## Kesimpulan
 
 ChromaDB layak dipertimbangkan untuk eksperimen dan aplikasi dengan kebutuhan vector store sederhana. Untuk proyek kita, pgvector tetap menjadi baseline. Perpindahan perlu didukung hasil pengukuran, bukan sekadar preferensi teknologi.
