@@ -56,6 +56,10 @@ Nilai metrik di atas ilustrasi, bukan hasil pengujian proyek kita. Eksperimen ny
 
 MLflow membuat eksperimen dapat dilacak, dibandingkan, dan didokumentasikan. Namun platform tracking membutuhkan penyimpanan, konfigurasi, dan disiplin pencatatan. Jika parameter penting tidak dicatat, riwayat tetap tidak lengkap. MLflow juga tidak menentukan apakah metrik yang dipilih mengukur kualitas yang benar.
 
+## Pencatatan eksperimen dalam proyek kita
+
+Kita belum memakai MLflow. Catatan eksperimen dan keputusan teknis saat ini disimpan melalui dokumentasi proyek, sedangkan pengujian kode menggunakan pytest. Belum ada tracking run terpusat yang otomatis mengikat parameter model, konfigurasi retrieval, metrik, artefak, dan commit. MLflow baru masuk akal jika eksperimen mulai rutin dan dataset evaluasi sudah konsisten.
+
 ## Kesimpulan
 
 MLflow berguna ketika pengembangan AI mulai didorong eksperimen terukur. Untuk Telegram RAG Assistant v2, fondasi terpenting tetap dataset evaluasi dan metrik yang tepat. MLflow dapat membantu menyimpan jejak eksperimen agar keputusan teknis tidak hanya berdasarkan ingatan.
