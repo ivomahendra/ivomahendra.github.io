@@ -50,6 +50,10 @@ PostgreSQL unggul dalam integrasi dengan data relasional dan SQL. Qdrant memisah
 
 Saya akan mengukur recall@k, precision@k jika label relevansi tersedia, latency, throughput, filtering, waktu indexing, dan resource. Skor similarity bukan ukuran kredibilitas sumber. Sistem tetap perlu menyimpan asal dokumen dan menilai kualitas sumber secara terpisah.
 
+## Qdrant dibandingkan dengan stack aktual kita
+
+Saat ini vector search berjalan di PostgreSQL/pgvector, disertai full-text search dan penggabungan hasil dengan RRF. Kita belum memasang atau menggunakan Qdrant. Karena itu, pembahasan Qdrant sebaiknya dibaca sebagai evaluasi alternatif terhadap kebutuhan operasional, performa, backup, dan kompleksitas tambahan—bukan migrasi yang sudah dilakukan.
+
 ## Kesimpulan
 
 Qdrant menarik ketika vector retrieval perlu dikelola sebagai layanan khusus. Untuk proyek kita, PostgreSQL/pgvector tetap menjadi baseline. Qdrant baru layak dipilih jika hasil pengujian menunjukkan manfaat yang sepadan dengan kompleksitas tambahan.
