@@ -60,6 +60,10 @@ Library ini menyediakan banyak model dan API yang relatif sederhana. Ia dapat di
 
 Proyek kita memang menggunakan embedding untuk RAG, tetapi bukan library Sentence Transformers. Embedding dibuat oleh Ollama menggunakan model `qwen3-embedding:0.6b`, lalu disimpan di PostgreSQL/pgvector. Jadi pengalaman implementasi yang bisa saya ceritakan adalah integrasi embedding melalui Ollama dan konsekuensi konsistensi dimensi/model, sedangkan Sentence Transformers menjadi alternatif yang dibahas.
 
+## Embedding yang benar-benar kita gunakan
+
+Proyek kita memang menggunakan embedding untuk RAG, tetapi bukan library Sentence Transformers. Embedding dibuat oleh Ollama menggunakan model `qwen3-embedding:0.6b`, lalu disimpan di PostgreSQL/pgvector. Jadi pengalaman implementasi yang bisa saya ceritakan adalah integrasi embedding melalui Ollama dan konsekuensi konsistensi dimensi/model, sedangkan Sentence Transformers menjadi alternatif yang dibahas.
+
 ## Kesimpulan
 
 Embedding adalah komponen penting dalam RAG meskipun tidak terlihat oleh pengguna. Sentence Transformers menyediakan alat untuk bereksperimen, tetapi keputusan akhir harus berdasarkan evaluasi retrieval pada data kita sendiri.
