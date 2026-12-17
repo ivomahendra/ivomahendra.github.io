@@ -60,6 +60,10 @@ Haystack menonjol dalam komposisi pipeline dan pemisahan tanggung jawab. Ini ber
 
 Kita sudah membangun pipeline RAG sendiri: dokumen dipecah menjadi chunk, embedding dibuat melalui Ollama, lalu disimpan dan dicari di PostgreSQL dengan pgvector. Retrieval menggabungkan pencarian vektor dan full-text search menggunakan Reciprocal Rank Fusion (RRF). Haystack belum digunakan; artikel ini membandingkan pendekatan framework dengan pipeline Python yang sudah kita rawat sendiri.
 
+## Status RAG di proyek kita
+
+Kita sudah membangun pipeline RAG sendiri: dokumen dipecah menjadi chunk, embedding dibuat melalui Ollama, lalu disimpan dan dicari di PostgreSQL dengan pgvector. Retrieval menggabungkan pencarian vektor dan full-text search menggunakan Reciprocal Rank Fusion (RRF). Haystack belum digunakan; artikel ini membandingkan pendekatan framework dengan pipeline Python yang sudah kita rawat sendiri.
+
 ## Kesimpulan
 
 Saya melihat Haystack sebagai kandidat untuk membangun dan membandingkan pipeline RAG secara modular. Untuk proyek kita, adopsi masuk akal jika meningkatkan keterujian tanpa mengurangi kontrol terhadap database dan alur yang sudah berjalan.
