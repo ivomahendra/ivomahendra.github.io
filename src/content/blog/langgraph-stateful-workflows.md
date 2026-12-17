@@ -61,6 +61,10 @@ Ini hanya ilustrasi struktur, bukan agent produksi. Implementasi nyata tetap mem
 
 LangGraph menarik ketika workflow memiliki cabang, loop, state bersama, atau proses yang perlu dilanjutkan. Sebaliknya, graph menambah konsep yang harus dipahami. Untuk pipeline sederhana, fungsi Python biasa mungkin lebih mudah dirawat. State yang terlalu besar juga dapat menyulitkan pengujian.
 
+## Status di proyek kita
+
+Pada implementasi saat ini, alur Telegram, memory, RAG, dan web research masih diorkestrasi dengan kode Python milik proyek sendiri. Kita belum memakai LangGraph atau menyimpan workflow sebagai graph. Jadi LangGraph di sini adalah alternatif yang sedang dipelajari, bukan teknologi yang sudah berjalan di bot.
+
 ## Kesimpulan
 
 Saya menempatkan LangGraph sebagai alat untuk masalah orkestrasi, bukan komponen wajib setiap aplikasi LLM. Dalam proyek kita, manfaatnya baru layak diuji ketika alur bercabang sulit dikelola dengan struktur sekarang.
