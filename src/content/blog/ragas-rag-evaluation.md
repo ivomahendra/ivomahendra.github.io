@@ -5,7 +5,7 @@ slug: mengenal-ragas
 lang: id
 translationKey: ragas-rag-evaluation
 pubDate: 2026-12-14
-draft: true
+draft: false
 category: Artificial Intelligence
 tags: [Ragas, RAG Evaluation, LLM Evaluation, Testing, AI Engineering]
 author: Ivo Mahendra
