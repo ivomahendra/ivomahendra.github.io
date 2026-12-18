@@ -36,7 +36,7 @@ RAG cocok untuk chatbot dokumentasi, pencarian knowledge base, tanya jawab atas 
 Pastikan Python dan Ollama sudah berjalan. Unduh model chat dan embedding yang sesuai perangkat:
 
 ~~~bash
-ollama pull qwen3:4b
+ollama pull qwen3:4b-instruct
 ollama pull qwen3-embedding:0.6b
 ~~~
 
