@@ -1,73 +1,146 @@
 ---
-title: "Ragas: Evaluating RAG Beyond Answers That Look Good"
-description: "An introduction to Ragas for evaluating retrieval and generation in RAG systems, including the limits of automated metrics."
+title: "Reranking and RAG Evaluation: Measuring Retrieval, Not Just Answers"
+description: "A practical guide to RAG reranking and evaluation with cross-encoders and Ragas: concepts, example workflows, metrics, and evaluation limits."
 slug: getting-to-know-ragas
 lang: en
 translationKey: ragas-rag-evaluation
 pubDate: 2026-12-14
+updatedDate: 2026-12-18
 draft: false
 category: Artificial Intelligence
-tags: [Ragas, RAG Evaluation, LLM Evaluation, Testing, AI Engineering]
+tags: [Ragas, Reranking, RAG Evaluation, LLM Evaluation, Testing, AI Engineering]
 author: Ivo Mahendra
-seoTitle: "Ragas: Evaluating RAG Beyond Answers That Look Good"
-seoDescription: "An introduction to Ragas for evaluating retrieval and generation in RAG systems, including the limits of automated metrics."
+seoTitle: "Reranking and RAG Evaluation with Ragas"
+seoDescription: "Learn reranking, cross-encoders, RAG evaluation metrics, a Ragas workflow, and how to assess retrieval quality separately."
 ---
-# Ragas: Evaluating RAG Beyond Answers That Look Good
+# Reranking and RAG Evaluation: Measuring Retrieval, Not Just Answers
 
-One trap in chatbot development is judging quality from a few conversations that happen to work. The answer sounds convincing and looks well formatted, so we assume the system is good. But retrieved documents may not be relevant, and claims may not be supported by sources.
+A chatbot can produce a convincing answer even when its retrieved documents are irrelevant. Conversely, a retriever can find the right documents while the model fails to use them. RAG quality therefore needs to be inspected at several stages: retrieval, ranking, and generation.
+
+This article combines two complementary techniques: reranking to improve the order of candidate documents and evaluation to measure whether the changes actually help.
+
+## What is reranking?
+
+An initial retriever usually fetches a candidate set quickly, such as the top 20 results based on cosine similarity or a combination of keyword and vector search. A reranker then scores query-document pairs with a more expensive but more detailed model and reorders the candidates.
+
+A bi-encoder embeds queries and documents separately. A cross-encoder processes the query and document together, allowing it to model token-level interactions more directly. Because it is more expensive, a cross-encoder is usually applied to retrieved candidates rather than the entire corpus.
+
+## When is reranking useful?
+
+Consider reranking when:
+- Relevant documents often appear in the candidate set but rank too low.
+- Queries contain technical terms or context that need more detailed comparison.
+- Top-k retrieval returns too much unnecessary context.
+- The additional latency is acceptable.
+
+Reranking cannot fix documents that the initial retriever never found. If first-stage recall is low, improve parsing, chunking, embeddings, filters, or candidate depth first.
+
+## A cross-encoder example with Sentence Transformers
+
+Install the library:
+
+~~~bash
+pip install -U sentence-transformers
+~~~
+
+The example below reranks candidates. The model name is illustrative; check language support, license, size, and model card before selecting a model.
+
+~~~python
+from sentence_transformers import CrossEncoder
+
+query = "How can I run an AI model locally?"
+candidates = [
+    "PostgreSQL stores data in relational tables.",
+    "Ollama can run language models on your own computer.",
+    "Embeddings turn text into numeric representations.",
+]
+
+reranker = CrossEncoder("cross-encoder/ms-marco-MiniLM-L-6-v2")
+pairs = [(query, text) for text in candidates]
+scores = reranker.predict(pairs)
+
+ranked = sorted(
+    zip(candidates, scores),
+    key=lambda item: float(item[1]),
+    reverse=True,
+)
+
+for text, score in ranked:
+    print(f"{float(score):.4f} | {text}")
+~~~
+
+This example model was trained for English data. For Indonesian corpora, select and evaluate a multilingual or language-appropriate model. Reranker scores are relative to the model and are not probabilities of truth.
 
 ## What is Ragas?
 
-[Ragas](https://docs.ragas.io/) is an open-source framework for evaluating RAG pipelines and LLM applications. Its metrics can help inspect context relevance, answer faithfulness to context, and answer relevance to a question. Metric names and availability can change between releases, so read the definitions for the version in use.
+[Ragas](https://docs.ragas.io/) is a framework for evaluating LLM and RAG applications. Its metrics help inspect whether retrieved context is relevant, whether an answer is supported by the supplied context, and whether it addresses the question. Metric names and APIs can change; follow the documentation for the installed version.
 
-## Why is RAG evaluation different?
+## A Ragas evaluation workflow
 
-RAG has at least two parts. First, retrieval: did the system find the right documents? Second, generation: did the model use the context correctly?
-
-An answer that happens to be correct does not necessarily come from good retrieval. Relevant retrieval does not guarantee an accurate answer either. Evaluation should separate these stages.
-
-## Connection to our project
-
-In Telegram RAG Assistant v2, we want answers based on retrieval and research to have traceable sources. I also want to distinguish search relevance from source credibility. Ragas can evaluate some aspects of RAG quality, but it cannot decide whether a website is trustworthy.
-
-We need a dataset containing questions, contexts or reference documents, and reference answers where appropriate. It should include available, missing, ambiguous, and contradictory information.
-
-## A conceptual evaluation workflow
+Evaluation needs a dataset that represents real questions. Each sample may contain a question, retrieved contexts, the system response, and a reference answer when available. The following example follows the dataset and evaluation pattern in Ragas documentation; evaluator LLM integration must be adapted to the provider in use.
 
 ~~~python
-# Pseudocode: adapt the API to the Ragas version in use.
+from ragas import EvaluationDataset, evaluate
+from ragas.metrics import Faithfulness, FactualCorrectness
+
 samples = [
     {
-        "question": "What is a vector database?",
-        "contexts": ["A vector database stores and searches embeddings."],
-        "answer": "A vector database is used to store and search embeddings.",
+        "user_input": "What is a vector database used for?",
+        "retrieved_contexts": [
+            "A vector database stores and searches vector representations of data."
+        ],
+        "response": "A vector database stores and searches embeddings.",
+        "reference": "A vector database is used to store and search embeddings.",
     }
 ]
 
-# Run an evaluator with suitable metrics,
-# then review results alongside manual checks.
+dataset = EvaluationDataset.from_list(samples)
+
+# Configure an evaluator LLM according to the installed Ragas version.
+# The metrics below may require an explicit evaluator configuration.
+result = evaluate(
+    dataset=dataset,
+    metrics=[Faithfulness(), FactualCorrectness()],
+)
+print(result)
 ~~~
 
-I have intentionally used pseudocode because Ragas APIs and dataset schemas evolve. The official documentation for the selected version should guide implementation.
+Some versions and configurations require an evaluator LLM to be passed explicitly. Run the example against the documentation for the installed version rather than assuming this snippet is universal.
 
-## Metrics are not absolute truth
+## Metrics worth understanding
 
-Automated metrics help compare changes, but LLM-based judges can be wrong, biased, or inconsistent. A high score does not prove every answer is correct. I would combine automated evaluation with manual review, regression tests, and failure-case analysis.
+- **Recall@k:** do relevant documents appear in the top candidates?
+- **Precision@k:** how many top candidates are relevant?
+- **MRR/nDCG:** how well are relevant documents ordered?
+- **Faithfulness:** are answer claims supported by the supplied context?
+- **Answer relevance:** does the answer address the question?
+- **Context precision/recall:** is retrieved context relevant and does it cover the required information?
 
-For applications that display sources, URL validation, dates, and publisher quality still need separate checks.
+Different metrics measure different things. Do not combine them into one number without explaining the weights and goal.
 
-## RAG evaluation: what we have and what we do not
+## How this relates to our project
 
-Our project has automated pytest tests for selected code paths, but it does not use Ragas and does not yet have a validated end-to-end RAG benchmark. We need to distinguish retrieval quality, answer faithfulness to context, and source credibility. Ragas can be evaluated once we have a question dataset and a manual-review baseline.
+[Telegram RAG Assistant v2](https://github.com/ivomahendra/telegram-rag-assistant-v2) has vector and full-text retrieval whose results are combined with RRF, plus automated tests for selected components. However, Ragas is not part of the application and there is no validated end-to-end benchmark yet. A reranker is also not a component we should claim is already implemented.
 
-## Conclusion
+[Local AI Coding Assistant](https://github.com/ivomahendra/local-ai-coding-assistant) is another useful repository to inspect for ingestion, hybrid retrieval, vector storage, and tests. Treat it as a source for inspection and verify what the code actually contains.
 
-Ragas reminds us that RAG must be tested as a system, not judged by one output. For Telegram RAG Assistant v2, retrieval and faithfulness evaluation can be part of stabilization before adding another framework.
+## Relevance is not credibility
+
+A retrieval score answers “how relevant is this document to the query?”, not “is its publisher trustworthy?”. Official sources, vendor documentation, papers, personal blogs, and forums have different authority levels. Preserve source metadata and assess credibility separately.
+
+Automated evaluation is not a truth judge either. LLM evaluators can be biased or inconsistent. Combine automated benchmarks, human review, regression tests, and failure-case analysis.
+
+## When should you choose reranking and Ragas?
+
+Add reranking when the main problem is candidate ordering and measurements show benefits worth the latency. Use Ragas when the team has an evaluation dataset and wants to measure RAG quality systematically.
+
+If a representative dataset does not exist yet, start with real questions, relevance labels, and manual evaluation. A framework cannot replace a clear definition of quality.
 
 ## References
-- [Ragas documentation](https://docs.ragas.io/)
-- [Ragas GitHub repository](https://github.com/vibrantlabsai/ragas)
-- [Ragas metrics](https://docs.ragas.io/en/stable/concepts/metrics/)
-- [Telegram RAG Assistant v2](https://github.com/ivomahendra/telegram-rag-assistant-v2)
 
-*Editorial draft. Verify metric names and APIs against the Ragas version in use.*
+- [Ragas documentation](https://docs.ragas.io/)
+- [Ragas RAG evaluation guide](https://docs.ragas.io/en/stable/getstarted/rag_eval/)
+- [Ragas GitHub repository](https://github.com/vibrantlabsai/ragas)
+- [Sentence Transformers Cross-Encoder](https://www.sbert.net/docs/cross_encoder/usage/usage.html)
+- [Telegram RAG Assistant v2](https://github.com/ivomahendra/telegram-rag-assistant-v2)
+- [Local AI Coding Assistant](https://github.com/ivomahendra/local-ai-coding-assistant)
