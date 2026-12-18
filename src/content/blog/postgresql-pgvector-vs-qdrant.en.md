@@ -1,7 +1,7 @@
 ---
 title: "PostgreSQL pgvector vs Qdrant: Choosing a Vector Store for RAG"
 description: "Compare PostgreSQL with pgvector and Qdrant across architecture, queries, indexing, operations, and implementation examples."
-slug: postgresql-pgvector-vs-qdrant
+slug: pgvector-vs-qdrant-vector-store
 lang: en
 translationKey: postgresql-pgvector-vs-qdrant
 pubDate: 2026-12-18
