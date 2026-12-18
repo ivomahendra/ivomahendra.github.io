@@ -1,7 +1,7 @@
 ---
 title: "Hybrid Search: Combining Dense Retrieval and BM25"
 description: "Build hybrid search with embeddings, BM25, and Reciprocal Rank Fusion to improve retrieval in RAG applications."
-slug: hybrid-search-dense-sparse-retrieval
+slug: hybrid-search-with-bm25-and-dense-retrieval
 lang: en
 translationKey: hybrid-search-dense-sparse-retrieval
 pubDate: 2026-12-18
