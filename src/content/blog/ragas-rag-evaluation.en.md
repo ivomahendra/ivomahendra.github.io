@@ -79,8 +79,14 @@ This example model was trained for English data. For Indonesian corpora, select 
 
 Evaluation needs a dataset that represents real questions. Each sample may contain a question, retrieved contexts, the system response, and a reference answer when available. The following example follows the dataset and evaluation pattern in Ragas documentation; evaluator LLM integration must be adapted to the provider in use.
 
+~~~bash
+pip install -U ragas langchain-ollama
+~~~
+
 ~~~python
+from langchain_ollama import ChatOllama
 from ragas import EvaluationDataset, evaluate
+from ragas.llms import LangchainLLMWrapper
 from ragas.metrics import Faithfulness, FactualCorrectness
 
 samples = [
@@ -96,11 +102,13 @@ samples = [
 
 dataset = EvaluationDataset.from_list(samples)
 
-# Configure an evaluator LLM according to the installed Ragas version.
-# The metrics below may require an explicit evaluator configuration.
+evaluator_llm = LangchainLLMWrapper(
+    ChatOllama(model="qwen3:4b-instruct")
+)
 result = evaluate(
     dataset=dataset,
     metrics=[Faithfulness(), FactualCorrectness()],
+    llm=evaluator_llm,
 )
 print(result)
 ~~~
