@@ -79,8 +79,14 @@ Model contoh tersebut dilatih untuk data berbahasa Inggris. Untuk korpus Bahasa 
 
 Evaluasi memerlukan dataset yang merepresentasikan pertanyaan nyata. Setiap sampel dapat memuat pertanyaan, konteks hasil retrieval, jawaban sistem, dan reference answer bila tersedia. Contoh berikut mengikuti pola dataset dan evaluasi pada dokumentasi Ragas; integrasi LLM evaluator perlu disesuaikan dengan provider yang digunakan.
 
+~~~bash
+pip install -U ragas langchain-ollama
+~~~
+
 ~~~python
+from langchain_ollama import ChatOllama
 from ragas import EvaluationDataset, evaluate
+from ragas.llms import LangchainLLMWrapper
 from ragas.metrics import Faithfulness, FactualCorrectness
 
 samples = [
@@ -96,11 +102,13 @@ samples = [
 
 dataset = EvaluationDataset.from_list(samples)
 
-# Sediakan evaluator LLM sesuai panduan versi Ragas yang digunakan.
-# Contoh metrik di bawah memerlukan konfigurasi evaluator yang sesuai.
+evaluator_llm = LangchainLLMWrapper(
+    ChatOllama(model="qwen3:4b-instruct")
+)
 result = evaluate(
     dataset=dataset,
     metrics=[Faithfulness(), FactualCorrectness()],
+    llm=evaluator_llm,
 )
 print(result)
 ~~~
