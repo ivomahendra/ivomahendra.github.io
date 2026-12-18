@@ -1,77 +1,136 @@
 ---
-title: "Sentence Transformers: Embedding untuk Semantic Search"
-description: "Mengenal Sentence Transformers untuk menghasilkan embedding teks dan membangun semantic search sebagai fondasi sistem RAG."
+title: "Sentence Transformers: Embedding untuk Semantic Search dan RAG"
+description: "Panduan Sentence Transformers: cara kerja embedding, memilih model, membangun semantic search, dan mengevaluasi kecocokannya untuk RAG."
 slug: mengenal-sentence-transformers
 lang: id
 translationKey: sentence-transformers-embeddings
 pubDate: 2026-12-14
+updatedDate: 2026-12-18
 draft: false
 category: Artificial Intelligence
 tags: [Sentence Transformers, Embeddings, Semantic Search, Python, RAG]
 author: Ivo Mahendra
-seoTitle: "Sentence Transformers: Embedding untuk Semantic Search"
-seoDescription: "Mengenal Sentence Transformers untuk menghasilkan embedding teks dan membangun semantic search sebagai fondasi sistem RAG."
+seoTitle: "Sentence Transformers untuk Embedding dan Semantic Search"
+seoDescription: "Pelajari embedding dengan Sentence Transformers, contoh semantic search Python, evaluasi model, dan kapan memilihnya untuk RAG."
 ---
-# Sentence Transformers: Embedding untuk Semantic Search
+# Sentence Transformers: Embedding untuk Semantic Search dan RAG
 
-Pencarian kata kunci punya tempatnya sendiri. Namun, ketika pengguna menanyakan sesuatu dengan kalimat berbeda dari dokumen sumber, pencarian literal bisa melewatkan informasi yang relevan. Di sinilah embedding dan semantic search menjadi penting.
+Pencarian kata kunci bekerja baik ketika pengguna memakai istilah yang sama dengan dokumen. Namun, pertanyaan seperti “bagaimana menjalankan model AI tanpa internet?” mungkin perlu menemukan dokumen yang memakai frasa “inferensi LLM secara lokal”. Pencarian semantik membantu menjembatani perbedaan istilah tersebut.
+
+Artikel ini membahas Sentence Transformers dari sudut pandang implementasi: konsep embedding, pemakaian model, contoh pencarian, evaluasi, dan kapan library ini menjadi pilihan yang tepat.
 
 ## Apa itu Sentence Transformers?
 
-[Sentence Transformers](https://www.sbert.net/) adalah library untuk menghasilkan embedding kalimat, paragraf, dan teks. Embedding merepresentasikan teks sebagai vektor numerik. Teks yang memiliki makna berdekatan diharapkan memiliki representasi yang berdekatan dalam ruang vektor.
+[Sentence Transformers](https://www.sbert.net/) adalah library Python untuk menghasilkan embedding teks dan membandingkan kemiripan semantik. Embedding mengubah kalimat atau potongan dokumen menjadi deretan angka (vektor). Teks yang memiliki makna berdekatan diharapkan berada berdekatan dalam ruang vektor.
 
-Dalam RAG, embedding dibuat untuk potongan dokumen dan pertanyaan pengguna. Sistem kemudian mencari vector dokumen yang paling dekat dengan vector query.
+Pada RAG, embedding dibuat untuk potongan dokumen saat proses indexing. Pertanyaan pengguna juga diubah menjadi embedding. Sistem kemudian mencari potongan dengan vektor terdekat, lalu memberikan konteks tersebut kepada LLM.
 
-## Contoh sederhana
+Embedding bukan model yang menjawab pertanyaan. Tugasnya adalah merepresentasikan teks agar pencarian berdasarkan makna dapat dilakukan.
+
+## Kegunaan dan kapan dipakai
+
+Sentence Transformers berguna untuk:
+- Semantic search pada dokumentasi, FAQ, dan knowledge base.
+- Retrieval awal untuk aplikasi RAG.
+- Deduplication dan pencarian teks yang mirip.
+- Clustering atau pengelompokan kalimat.
+- Reranking dengan model cross-encoder yang tersedia dalam ekosistemnya.
+
+Pilih model berdasarkan bahasa, domain, batas panjang input, lisensi, ukuran model, kebutuhan memori, dan latensi. Model kecil dapat lebih cepat, tetapi belum tentu paling relevan untuk korpus Bahasa Indonesia atau istilah teknis tertentu.
+
+## Instalasi dan contoh semantic search
+
+Buat virtual environment, lalu pasang library:
 
 ~~~bash
+python -m venv .venv
+source .venv/bin/activate
 pip install -U sentence-transformers
 ~~~
 
+Contoh berikut meng-encode beberapa dokumen dan mengurutkan hasil berdasarkan cosine similarity:
+
 ~~~python
 from sentence_transformers import SentenceTransformer
+from sentence_transformers.util import cos_sim
 
 model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
-sentences = [
-    "Ollama menjalankan model bahasa secara lokal.",
-    "PostgreSQL dapat menyimpan data relasional.",
-    "Local inference runs a language model on your machine.",
-]
 
-embeddings = model.encode(sentences, normalize_embeddings=True)
-print(embeddings.shape)
+documents = [
+    "Ollama menjalankan model bahasa secara lokal.",
+    "PostgreSQL adalah sistem database relasional.",
+    "Embedding mengubah teks menjadi representasi vektor.",
+]
+query = "Bagaimana mencari dokumen berdasarkan makna kalimat?"
+
+doc_vectors = model.encode(documents, normalize_embeddings=True)
+query_vector = model.encode([query], normalize_embeddings=True)
+
+scores = cos_sim(query_vector, doc_vectors)[0]
+ranked = sorted(
+    zip(documents, scores.tolist()),
+    key=lambda item: item[1],
+    reverse=True,
+)
+
+for text, score in ranked:
+    print(f"{score:.4f} | {text}")
 ~~~
 
-Model tersebut hanya contoh, bukan rekomendasi universal. Untuk korpus Bahasa Indonesia, evaluasi model multibahasa atau model yang sesuai bahasa dan domain.
+Nama model di atas hanya contoh untuk demonstrasi. Sebelum dipakai pada data nyata, periksa model card, lisensi, bahasa yang didukung, dan batas input. Untuk retrieval produksi, gunakan dataset pertanyaan yang mencerminkan kebutuhan pengguna.
 
-## Hubungan dengan proyek kita
+## Menggunakan embedding untuk RAG
 
-Telegram RAG Assistant v2 menggunakan PostgreSQL/pgvector sebagai bagian dari penyimpanan dan pencarian embedding. Karena itu, pemilihan model embedding merupakan keputusan penting.
+Alur sederhananya:
 
-Mengganti model embedding bukan hanya mengganti nama model. Dokumen perlu di-embed ulang agar query dan dokumen berada dalam ruang vektor yang sama. Dimensi vector, metadata, batch processing, dan waktu indexing juga perlu diperhitungkan.
+1. Ekstrak teks dari sumber.
+2. Pecah teks menjadi chunk dengan ukuran dan overlap yang sesuai.
+3. Buat embedding setiap chunk.
+4. Simpan embedding beserta teks dan metadata sumber.
+5. Saat ada pertanyaan, buat embedding query dengan model yang sama.
+6. Cari top-k chunk, lalu susun konteks untuk LLM.
+7. Catat sumber yang dipakai agar jawaban dapat ditelusuri.
 
-Saya ingin menilai model dengan dataset pertanyaan dan dokumen yang mewakili penggunaan nyata. Ukur apakah dokumen relevan muncul di top-k, bukan hanya membandingkan angka similarity dari beberapa kalimat buatan.
+Gunakan model embedding yang sama untuk indexing dan query. Jika model diganti, lakukan embedding ulang pada seluruh dokumen yang berada di index terkait. Jangan mencampur vektor dari model atau ruang embedding yang tidak kompatibel.
 
-## Kelebihan dan keterbatasan
+## Contoh implementasi yang benar-benar kita gunakan
 
-Library ini menyediakan banyak model dan API yang relatif sederhana. Ia dapat dijalankan lokal dan diintegrasikan dengan vector store berbeda. Namun kualitas retrieval bergantung pada model dan data. Similarity bukan ukuran kebenaran atau kredibilitas sumber. Batas panjang input, kebutuhan memori, chunking, dan metadata tetap perlu diperhatikan.
+Pada [Telegram RAG Assistant v2](https://github.com/ivomahendra/telegram-rag-assistant-v2), embedding dibuat melalui Ollama dengan model qwen3-embedding:0.6b dan disimpan di PostgreSQL/pgvector. Jadi, proyek tersebut bukan implementasi Sentence Transformers. Ia menjadi contoh nyata integrasi embedding lokal, konsistensi dimensi, proses indexing, dan retrieval.
 
-## Embedding yang benar-benar kita gunakan
+Alternatif yang dapat dibandingkan adalah [Local AI Coding Assistant](https://github.com/ivomahendra/local-ai-coding-assistant), yang memiliki bagian knowledge ingestion, embedding, hybrid search, vector store, dan pengujian. Baca implementasi repository sebelum mengadaptasi kode; struktur dan dependensi dapat berubah.
 
-Proyek kita memang menggunakan embedding untuk RAG, tetapi bukan library Sentence Transformers. Embedding dibuat oleh Ollama menggunakan model `qwen3-embedding:0.6b`, lalu disimpan di PostgreSQL/pgvector. Jadi pengalaman implementasi yang bisa saya ceritakan adalah integrasi embedding melalui Ollama dan konsekuensi konsistensi dimensi/model, sedangkan Sentence Transformers menjadi alternatif yang dibahas.
+Dokumentasi resmi Ollama menjelaskan endpoint /api/embed dan anjuran memakai model yang sama untuk dokumen serta query: [Ollama Embeddings](https://docs.ollama.com/capabilities/embeddings).
 
-## Embedding yang benar-benar kita gunakan
+## Cara mengevaluasi model
 
-Proyek kita memang menggunakan embedding untuk RAG, tetapi bukan library Sentence Transformers. Embedding dibuat oleh Ollama menggunakan model `qwen3-embedding:0.6b`, lalu disimpan di PostgreSQL/pgvector. Jadi pengalaman implementasi yang bisa saya ceritakan adalah integrasi embedding melalui Ollama dan konsekuensi konsistensi dimensi/model, sedangkan Sentence Transformers menjadi alternatif yang dibahas.
+Jangan memilih model hanya karena satu skor cosine terlihat tinggi. Siapkan kumpulan query dan dokumen relevan, lalu ukur:
+- Recall@k: apakah dokumen relevan berhasil masuk ke hasil teratas?
+- Precision@k: seberapa banyak hasil teratas memang relevan?
+- MRR atau nDCG: apakah dokumen paling relevan muncul lebih awal?
+- Latensi dan penggunaan RAM/CPU.
+- Kualitas untuk Bahasa Indonesia, istilah teknis, singkatan, dan query panjang.
 
-## Kesimpulan
+Skor similarity menunjukkan kedekatan representasi, bukan bukti bahwa isi dokumen benar atau sumbernya kredibel. Nilai relevansi retrieval dan kredibilitas sumber secara terpisah.
 
-Embedding adalah komponen penting dalam RAG meskipun tidak terlihat oleh pengguna. Sentence Transformers menyediakan alat untuk bereksperimen, tetapi keputusan akhir harus berdasarkan evaluasi retrieval pada data kita sendiri.
+## Kelebihan, keterbatasan, dan alternatif
+
+**Kelebihan:** API Python sederhana, pilihan model luas, dapat dijalankan lokal, dan tidak mengunci penyimpanan ke satu vector database.
+
+**Keterbatasan:** model tetap memerlukan RAM/CPU atau akselerator; kualitas bergantung pada data dan model; pemilihan model dan chunking perlu diuji. Model yang diunduh juga memiliki lisensi dan kebutuhan penyimpanan masing-masing.
+
+Alternatifnya antara lain embedding melalui Ollama untuk workflow lokal terpadu, API embedding hosted untuk mengurangi beban perangkat, atau model embedding lain yang dioptimalkan untuk bahasa/domain tertentu.
+
+## Kapan sebaiknya memilih Sentence Transformers?
+
+Pilih Sentence Transformers ketika aplikasi Python membutuhkan kontrol langsung atas pemilihan model embedding, proses batch, dan eksperimen retrieval; ketika data perlu diproses lokal; atau ketika ingin menggabungkan embedding dengan vector store pilihan sendiri.
+
+Jika tujuan hanya mencoba semantic search sederhana dan model sudah tersedia melalui Ollama, memakai endpoint embedding Ollama bisa lebih ringkas. Pilihan terbaik ditentukan oleh hasil benchmark pada data sendiri, bukan popularitas framework.
 
 ## Referensi
+
 - [Sentence Transformers documentation](https://www.sbert.net/)
 - [Pretrained models](https://www.sbert.net/docs/sentence_transformer/pretrained_models.html)
-- [Semantic search example](https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html)
+- [Semantic search guide](https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html)
+- [Ollama Embeddings](https://docs.ollama.com/capabilities/embeddings)
 - [Telegram RAG Assistant v2](https://github.com/ivomahendra/telegram-rag-assistant-v2)
-
-*Draft editorial. Verifikasi model, lisensi, dan dimensi embedding sebelum digunakan pada index produksi.*
+- [Local AI Coding Assistant](https://github.com/ivomahendra/local-ai-coding-assistant)
