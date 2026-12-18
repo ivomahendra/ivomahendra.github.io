@@ -36,7 +36,7 @@ RAG is useful for documentation chatbots, knowledge-base search, Q&A over compan
 Make sure Python and Ollama are running. Pull chat and embedding models suitable for your machine:
 
 ~~~bash
-ollama pull qwen3:4b
+ollama pull qwen3:4b-instruct
 ollama pull qwen3-embedding:0.6b
 ~~~
 
