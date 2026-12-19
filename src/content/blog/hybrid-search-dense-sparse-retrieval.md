@@ -1,16 +1,30 @@
 ---
 title: "Hybrid Search: Menggabungkan Dense Retrieval dan BM25"
-description: "Membangun hybrid search dengan embedding, BM25, dan Reciprocal Rank Fusion untuk meningkatkan retrieval pada aplikasi RAG."
+description: >-
+  Membangun hybrid search dengan embedding, BM25, dan Reciprocal Rank Fusion
+  untuk meningkatkan retrieval pada aplikasi RAG.
 slug: hybrid-search-dense-sparse-retrieval
 lang: id
 translationKey: hybrid-search-dense-sparse-retrieval
 pubDate: 2026-12-18
+updatedDate: 2026-12-19
 draft: true
 category: Artificial Intelligence
-tags: [Hybrid Search, BM25, Dense Retrieval, Sparse Retrieval, RAG, Qdrant, PostgreSQL]
+tags:
+  - Hybrid Search
+  - BM25
+  - Dense Retrieval
+  - Sparse Retrieval
+  - RAG
+  - Qdrant
+  - PostgreSQL
+cover: "/uploads/Hybrid Search: Menggabungkan Dense Retrieval dan BM25.jpeg"
+coverAlt: "Hybrid Search: Menggabungkan Dense Retrieval dan BM25"
 author: Ivo Mahendra
-seoTitle: "Hybrid Search dengan Dense Retrieval, BM25, dan RRF"
-seoDescription: "Pelajari perbedaan dense dan sparse retrieval, contoh BM25 dan cosine search, serta penggabungan hasil menggunakan RRF."
+seoTitle: Hybrid Search dengan Dense Retrieval, BM25, dan RRF
+seoDescription: >-
+  Pelajari perbedaan dense dan sparse retrieval, contoh BM25 dan cosine search,
+  serta penggabungan hasil menggunakan RRF.
 ---
 # Hybrid Search: Menggabungkan Dense Retrieval dan BM25
 
@@ -34,13 +48,13 @@ Gunakan hybrid search ketika pengguna menanyakan istilah yang bisa berupa konsep
 
 Instal dependensi:
 
-~~~bash
+```bash
 pip install -U rank-bm25 ollama numpy
-~~~
+```
 
 Contoh ini memakai BM25 dari rank-bm25 dan embedding Ollama. Ia menghitung ranking secara terpisah, kemudian menggabungkan peringkat menggunakan Reciprocal Rank Fusion (RRF).
 
-~~~python
+```python
 import numpy as np
 import ollama
 from rank_bm25 import BM25Okapi
@@ -82,7 +96,7 @@ def rrf(rankings, k=60):
 
 for doc_id in rrf([lexical_order, dense_order]):
     print(doc_id, documents[doc_id])
-~~~
+```
 
 Ini demonstrasi edukatif, bukan benchmark. Tokenisasi dengan split sederhana belum menangani stemming, bahasa campuran, atau kode dengan baik. Untuk produksi, gunakan tokenizer dan konfigurasi BM25 yang sesuai korpus. Contoh juga menghitung embedding setiap dokumen saat program berjalan; sistem nyata harus melakukan indexing sekali dan menyimpan vector.
 
@@ -90,9 +104,9 @@ Ini demonstrasi edukatif, bukan benchmark. Tokenisasi dengan split sederhana bel
 
 Skor BM25 dan cosine similarity memiliki skala berbeda. Menjumlahkan skor mentah tanpa normalisasi dapat membuat satu retriever mendominasi. RRF menggabungkan posisi dokumen pada beberapa daftar ranking:
 
-~~~text
+```text
 RRF(document) = sum(1 / (k + rank))
-~~~
+```
 
 Dokumen yang muncul tinggi di beberapa daftar mendapat skor gabungan lebih tinggi. Parameter k mengatur seberapa cepat kontribusi ranking menurun. RRF sederhana dan tidak memerlukan kalibrasi skor, tetapi tetap perlu dievaluasi terhadap label relevansi.
 
@@ -105,6 +119,7 @@ Dalam proyek [Telegram RAG Assistant v2](https://github.com/ivomahendra/telegram
 ## Cara mengevaluasi hybrid retrieval
 
 Bandingkan tiga baseline pada query dan korpus yang sama:
+
 1. Dense retrieval saja.
 2. Lexical/BM25 saja.
 3. Hybrid dengan metode fusion.
@@ -130,5 +145,3 @@ Pilih hybrid search jika query pengguna bervariasi dan baseline menunjukkan satu
 - [Ollama Embeddings](https://docs.ollama.com/capabilities/embeddings)
 - [Telegram RAG Assistant v2](https://github.com/ivomahendra/telegram-rag-assistant-v2)
 - [Local AI Coding Assistant](https://github.com/ivomahendra/local-ai-coding-assistant)
-
-*Status: draft untuk ditinjau. Benchmark retrieval pada korpus sendiri sebelum menyimpulkan hybrid search lebih baik.*
