@@ -1,17 +1,19 @@
+// Curated from technologies and workflows demonstrated in the public portfolio
+// and the user's active GitHub projects. Update when project evidence changes.
 export const skillGroups = [
   {
-    id: "frontend",
-    label: "Frontend",
-    skills: ["HTML", "CSS", "JavaScript"]
+    id: "web",
+    label: "Web Development",
+    skills: ["HTML", "CSS", "JavaScript", "TypeScript", "Astro", "Responsive UI", "Accessibility"]
   },
   {
-    id: "tools",
-    label: "Tools & Workflow",
-    skills: ["Git", "GitHub", "VS Code", "Linux"]
+    id: "backend-ai",
+    label: "Backend & AI Engineering",
+    skills: ["Python", "FastAPI", "Telegram Bot API", "Ollama", "LLM Integration", "RAG", "Embeddings", "Semantic Search"]
   },
   {
-    id: "exploring",
-    label: "Currently Exploring",
-    skills: ["Astro", "Python", "AI integration", "Streaming systems"]
+    id: "data-infrastructure",
+    label: "Data & Infrastructure",
+    skills: ["PostgreSQL", "pgvector", "Full-text Search", "Linux", "systemd", "Git", "GitHub Actions", "CI/CD"]
   }
 ] as const;

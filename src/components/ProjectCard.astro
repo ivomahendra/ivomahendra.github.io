@@ -3,8 +3,10 @@ const { project, lang } = Astro.props;
 const title = project.title[lang];
 const description = project.description[lang];
 const proof = project.proof[lang];
+const source = project.links.source;
 ---
 <article class="project-card" data-reveal>
+  {source && <a class="project-card-hitarea" href={source} target="_blank" rel="noopener noreferrer" aria-label={`Open ${title} repository on GitHub`}></a>}
   <div class="project-cover">
     <img src={project.cover} alt="" loading="lazy" />
     <span class="project-index">{project.category}</span>
@@ -13,7 +15,7 @@ const proof = project.proof[lang];
   <div class="project-body">
     <div class="project-heading">
       <h3>{title}</h3>
-      {project.links.source && <a class="arrow-link" href={project.links.source} target="_blank" rel="noreferrer" aria-label={`Source code for ${title}`}>↗</a>}
+      {source && <span class="arrow-link" aria-hidden="true">↗</span>}
     </div>
     <p>{description}</p>
     <p class="project-proof">{proof}</p>

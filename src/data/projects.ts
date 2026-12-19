@@ -20,7 +20,7 @@ export const projects: Project[] = [
     status: "in-progress",
     category: "Web Application",
     stack: ["HTML", "CSS", "JavaScript", "Audio API"],
-    links: {},
+    links: { source: "https://github.com/ivomahendra/quran-murottal" },
     title: { id: "Quran Murottal", en: "Quran Murottal" },
     description: {
       id: "Aplikasi web untuk pemutaran murottal dan kebutuhan tampilan broadcast. Detail implementasi dan sumber audio perlu diverifikasi sebelum publikasi.",
@@ -56,7 +56,7 @@ export const projects: Project[] = [
     status: "in-progress",
     category: "Streaming & AI",
     stack: ["Linux", "Icecast", "Liquidsoap", "FFmpeg"],
-    links: {},
+    links: { source: "https://github.com/ivomahendra/Radio-AI" },
     title: { id: "Local AI Radio", en: "Local AI Radio" },
     description: {
       id: "Eksperimen sistem radio lokal berbasis streaming dengan Icecast, Liquidsoap, dan pipeline audio.",
