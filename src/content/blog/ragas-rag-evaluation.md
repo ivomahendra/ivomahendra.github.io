@@ -1,6 +1,8 @@
 ---
 title: "Reranking dan Evaluasi RAG: Mengukur Retrieval, Bukan Sekadar Jawaban"
-description: "Panduan reranking dan evaluasi RAG dengan cross-encoder serta Ragas: konsep, contoh alur, metrik, dan batasan evaluasi otomatis."
+description: >-
+  Panduan reranking dan evaluasi RAG dengan cross-encoder serta Ragas: konsep,
+  contoh alur, metrik, dan batasan evaluasi otomatis.
 slug: mengenal-ragas
 lang: id
 translationKey: ragas-rag-evaluation
@@ -8,10 +10,22 @@ pubDate: 2026-12-14
 updatedDate: 2026-12-18
 draft: false
 category: Artificial Intelligence
-tags: [Ragas, Reranking, RAG Evaluation, LLM Evaluation, Testing, AI Engineering]
+tags:
+  - Ragas
+  - Reranking
+  - RAG Evaluation
+  - LLM Evaluation
+  - Testing
+  - AI Engineering
+cover: >-
+  /uploads/Reranking dan Evaluasi RAG: Mengukur Retrieval, Bukan Sekadar
+  Jawaban.jpeg
+coverAlt: "Reranking dan Evaluasi RAG: Mengukur Retrieval, Bukan Sekadar Jawaban"
 author: Ivo Mahendra
-seoTitle: "Reranking dan Evaluasi RAG dengan Ragas"
-seoDescription: "Pelajari reranking, cross-encoder, metrik evaluasi RAG, contoh penggunaan Ragas, dan cara menilai kualitas retrieval secara terpisah."
+seoTitle: Reranking dan Evaluasi RAG dengan Ragas
+seoDescription: >-
+  Pelajari reranking, cross-encoder, metrik evaluasi RAG, contoh penggunaan
+  Ragas, dan cara menilai kualitas retrieval secara terpisah.
 ---
 # Reranking dan Evaluasi RAG: Mengukur Retrieval, Bukan Sekadar Jawaban
 
