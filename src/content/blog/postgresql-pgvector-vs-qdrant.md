@@ -17,6 +17,10 @@ tags:
   - Vector Database
   - RAG
   - Python
+cover: >-
+  /uploads/ilustrasi PostgreSQL pgvector vs Qdrant: Memilih Vector Store untuk
+  RAG.jpeg
+coverAlt: "PostgreSQL pgvector vs Qdrant: Memilih Vector Store untuk RAG"
 author: Ivo Mahendra
 seoTitle: "pgvector vs Qdrant: Vector Database untuk RAG"
 seoDescription: >-
