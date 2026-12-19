@@ -1,16 +1,29 @@
 ---
-title: "Membangun Sistem RAG dengan Python, Ollama, dan FastAPI"
-description: "Panduan membangun RAG dari ingestion dokumen, embedding, retrieval, hingga API FastAPI dengan model lokal melalui Ollama."
+title: Membangun Sistem RAG dengan Python, Ollama, dan FastAPI
+description: >-
+  Panduan membangun RAG dari ingestion dokumen, embedding, retrieval, hingga API
+  FastAPI dengan model lokal melalui Ollama.
 slug: membangun-sistem-rag-python
 lang: id
 translationKey: building-rag-with-python
 pubDate: 2026-12-18
+updatedDate: 2026-12-19
 draft: true
 category: Artificial Intelligence
-tags: [RAG, Python, Ollama, FastAPI, Embeddings, LLM]
+tags:
+  - RAG
+  - Python
+  - Ollama
+  - FastAPI
+  - Embeddings
+  - LLM
+cover: /uploads/ilustrasi Membangun Sistem RAG dengan Python, Ollama, dan FastAPI.jpg
+coverAlt: ilustrasi Membangun Sistem RAG dengan Python, Ollama, dan FastAPI
 author: Ivo Mahendra
-seoTitle: "Tutorial Membangun RAG dengan Python, Ollama, dan FastAPI"
-seoDescription: "Pelajari arsitektur RAG dan buat API tanya jawab dokumen menggunakan Python, Ollama embeddings, dan FastAPI."
+seoTitle: Tutorial Membangun RAG dengan Python, Ollama, dan FastAPI
+seoDescription: >-
+  Pelajari arsitektur RAG dan buat API tanya jawab dokumen menggunakan Python,
+  Ollama embeddings, dan FastAPI.
 ---
 # Membangun Sistem RAG dengan Python, Ollama, dan FastAPI
 
