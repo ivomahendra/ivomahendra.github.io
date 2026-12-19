@@ -48,19 +48,19 @@ RAG cocok untuk chatbot dokumentasi, pencarian knowledge base, tanya jawab atas 
 
 Pastikan Python dan Ollama sudah berjalan. Unduh model chat dan embedding yang sesuai perangkat:
 
-~~~bash
+```bash
 ollama pull qwen3:4b-instruct
 ollama pull qwen3-embedding:0.6b
-~~~
+```
 
 Buat proyek dan pasang dependensi:
 
-~~~bash
+```bash
 mkdir python-rag-demo && cd python-rag-demo
 python -m venv .venv
 source .venv/bin/activate
 pip install fastapi uvicorn ollama numpy
-~~~
+```
 
 Nama model di atas mengikuti contoh konfigurasi lokal; sesuaikan dengan model yang tersedia. Gunakan model embedding yang sama saat indexing dan query.
 
@@ -68,7 +68,7 @@ Nama model di atas mengikuti contoh konfigurasi lokal; sesuaikan dengan model ya
 
 Buat file main.py:
 
-~~~python
+```python
 import os
 
 import numpy as np
@@ -149,27 +149,28 @@ def ask(payload: Question):
         "answer": response["message"]["content"],
         "sources": [item["source"] for item in selected],
     }
-~~~
+```
 
 Jalankan API:
 
-~~~bash
+```bash
 uvicorn main:app --reload
-~~~
+```
 
 Kirim pertanyaan:
 
-~~~bash
+```bash
 curl -X POST http://127.0.0.1:8000/ask \
   -H "Content-Type: application/json" \
   -d '{"question":"Apa fungsi RAG?"}'
-~~~
+```
 
 Contoh ini menunjukkan alur dasar, tetapi sengaja belum menangani parsing file, chunking, persistent storage, autentikasi, pembatasan request, dan evaluasi. Endpoint juga bersifat sinkron untuk menyederhanakan penjelasan.
 
 ## Dari demo ke aplikasi nyata
 
 Untuk sistem yang lebih serius, tambahkan:
+
 - Parser untuk PDF, HTML, Markdown, dan format lain.
 - Chunking dengan metadata halaman, judul, dan sumber.
 - Vector store persisten seperti PostgreSQL/pgvector atau Qdrant.
@@ -202,5 +203,3 @@ RAG dapat gagal karena dokumen tidak lengkap, chunk terpotong, embedding tidak c
 - [pgvector](https://github.com/pgvector/pgvector)
 - [Telegram RAG Assistant v2](https://github.com/ivomahendra/telegram-rag-assistant-v2)
 - [Local AI Coding Assistant](https://github.com/ivomahendra/local-ai-coding-assistant)
-
-*Status: draft untuk ditinjau. Jalankan kode pada versi dependensi dan model yang digunakan sebelum publikasi.*
