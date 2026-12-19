@@ -1,16 +1,27 @@
 ---
 title: "PostgreSQL pgvector vs Qdrant: Memilih Vector Store untuk RAG"
-description: "Perbandingan PostgreSQL dengan pgvector dan Qdrant dari sisi arsitektur, query, indexing, operasi, serta contoh implementasi."
+description: >-
+  Perbandingan PostgreSQL dengan pgvector dan Qdrant dari sisi arsitektur,
+  query, indexing, operasi, serta contoh implementasi.
 slug: postgresql-pgvector-vs-qdrant
 lang: id
 translationKey: postgresql-pgvector-vs-qdrant
 pubDate: 2026-12-18
+updatedDate: 2026-12-19
 draft: true
 category: Artificial Intelligence
-tags: [PostgreSQL, pgvector, Qdrant, Vector Database, RAG, Python]
+tags:
+  - PostgreSQL
+  - pgvector
+  - Qdrant
+  - Vector Database
+  - RAG
+  - Python
 author: Ivo Mahendra
 seoTitle: "pgvector vs Qdrant: Vector Database untuk RAG"
-seoDescription: "Bandingkan pgvector dan Qdrant untuk RAG: contoh SQL dan Python, trade-off performa, operasional, dan panduan memilih."
+seoDescription: >-
+  Bandingkan pgvector dan Qdrant untuk RAG: contoh SQL dan Python, trade-off
+  performa, operasional, dan panduan memilih.
 ---
 # PostgreSQL pgvector vs Qdrant: Memilih Vector Store untuk RAG
 
@@ -29,7 +40,7 @@ Keduanya bukan embedding model dan bukan LLM. Aplikasi tetap memerlukan model un
 ## Perbedaan arsitektur
 
 | Aspek | PostgreSQL + pgvector | Qdrant |
-|---|---|---|
+| ----------- | ------------------------------------------------- | -------------------------------------------------------- |
 | Bentuk | Ekstensi di database relasional | Service vector database tersendiri |
 | Data | Tabel, kolom vector, SQL, JOIN | Collection, point, payload |
 | Kelebihan | Satu sistem untuk data relasional dan vector | Fitur vector search menjadi fokus utama |
@@ -43,7 +54,7 @@ Tabel ini adalah gambaran umum, bukan klaim bahwa salah satu selalu lebih cepat.
 
 Aktifkan extension dan buat tabel sederhana:
 
-~~~sql
+```sql
 CREATE EXTENSION IF NOT EXISTS vector;
 
 CREATE TABLE documents (
@@ -62,9 +73,9 @@ SELECT id, content, source
 FROM documents
 ORDER BY embedding <=> '[0.1, 0.2, 0.25]'::vector
 LIMIT 5;
-~~~
+```
 
-Dimensi 3 hanya untuk demonstrasi SQL. Pada aplikasi nyata, dimensi kolom harus sama dengan output model embedding. Operator <=> menghitung cosine distance; semakin kecil jarak, semakin dekat menurut metric tersebut.
+Dimensi 3 hanya untuk demonstrasi SQL. Pada aplikasi nyata, dimensi kolom harus sama dengan output model embedding. Operator &lt;=&gt; menghitung cosine distance; semakin kecil jarak, semakin dekat menurut metric tersebut.
 
 Untuk skala lebih besar, pgvector menyediakan index HNSW dan IVFFlat. Index approximate dapat mempercepat pencarian dengan trade-off recall, sehingga perlu diukur terhadap pencarian exact.
 
@@ -72,14 +83,14 @@ Untuk skala lebih besar, pgvector menyediakan index HNSW dan IVFFlat. Index appr
 
 Jalankan Qdrant lokal dan pasang client:
 
-~~~bash
+```bash
 docker run --rm -p 6333:6333 -p 6334:6334 qdrant/qdrant
 pip install -U qdrant-client
-~~~
+```
 
 Contoh ringkas membuat collection dan menyimpan point:
 
-~~~python
+```python
 from qdrant_client import QdrantClient, models
 
 client = QdrantClient(url="http://localhost:6333")
@@ -116,13 +127,14 @@ result = client.query_points(
 
 for point in result:
     print(point.score, point.payload)
-~~~
+```
 
 Vector tiga dimensi di sini juga hanya data dummy. Pada implementasi nyata, ganti dengan embedding model yang konsisten dan simpan teks serta metadata yang diperlukan.
 
 ## Bagaimana cara membandingkan dengan adil?
 
 Gunakan korpus, embedding model, dimensi, query, filter, dan hardware yang sama. Ukur:
+
 - Recall@k terhadap label relevansi.
 - Latensi p50 dan p95.
 - Throughput pada konkurensi yang realistis.
@@ -155,5 +167,3 @@ Keduanya juga dapat hidup berdampingan, tetapi sinkronisasi data, konsistensi, b
 - [Qdrant filtering](https://qdrant.tech/documentation/search/filtering/)
 - [Telegram RAG Assistant v2](https://github.com/ivomahendra/telegram-rag-assistant-v2)
 - [Local AI Coding Assistant](https://github.com/ivomahendra/local-ai-coding-assistant)
-
-*Status: draft untuk ditinjau. Benchmark dan sesuaikan contoh dengan versi PostgreSQL, pgvector, Qdrant, dan client yang digunakan.*
