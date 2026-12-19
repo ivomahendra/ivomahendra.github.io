@@ -1,6 +1,8 @@
 ---
 title: "Sentence Transformers: Embedding untuk Semantic Search dan RAG"
-description: "Panduan Sentence Transformers: cara kerja embedding, memilih model, membangun semantic search, dan mengevaluasi kecocokannya untuk RAG."
+description: >-
+  Panduan Sentence Transformers: cara kerja embedding, memilih model, membangun
+  semantic search, dan mengevaluasi kecocokannya untuk RAG.
 slug: mengenal-sentence-transformers
 lang: id
 translationKey: sentence-transformers-embeddings
@@ -8,10 +10,19 @@ pubDate: 2026-12-14
 updatedDate: 2026-12-18
 draft: false
 category: Artificial Intelligence
-tags: [Sentence Transformers, Embeddings, Semantic Search, Python, RAG]
+tags:
+  - Sentence Transformers
+  - Embeddings
+  - Semantic Search
+  - Python
+  - RAG
+cover: "/uploads/Sentence Transformers: Embedding untuk Semantic Search dan RAG.jpeg"
+coverAlt: "Sentence Transformers: Embedding untuk Semantic Search dan RAG"
 author: Ivo Mahendra
-seoTitle: "Sentence Transformers untuk Embedding dan Semantic Search"
-seoDescription: "Pelajari embedding dengan Sentence Transformers, contoh semantic search Python, evaluasi model, dan kapan memilihnya untuk RAG."
+seoTitle: Sentence Transformers untuk Embedding dan Semantic Search
+seoDescription: >-
+  Pelajari embedding dengan Sentence Transformers, contoh semantic search
+  Python, evaluasi model, dan kapan memilihnya untuk RAG.
 ---
 # Sentence Transformers: Embedding untuk Semantic Search dan RAG
 
