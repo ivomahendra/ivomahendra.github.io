@@ -14,6 +14,6 @@ export const skillGroups = [
   {
     id: "data-infrastructure",
     label: "Data & Infrastructure",
-    skills: ["PostgreSQL", "pgvector", "Full-text Search", "Linux", " systemd", "Git", "GitHub Actions", "CI/CD"]
+    skills: ["PostgreSQL", "pgvector", "Full-text Search", "Linux", "systemd", "Git", "GitHub Actions", "CI/CD"]
   }
 ] as const;
