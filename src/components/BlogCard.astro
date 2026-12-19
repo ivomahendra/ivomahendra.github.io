@@ -1,14 +1,15 @@
 ---
 import type { BlogPost } from "../lib/blog";
-import { blogPath, formatDate, readingTime } from "../lib/blog";
+import { blogPath, coverForPost, formatDate, readingTime } from "../lib/blog";
 interface Props { post: BlogPost; lang: "id" | "en"; }
 const { post, lang } = Astro.props;
 const body = post.body ?? "";
 const minutes = readingTime(body);
+const cover = coverForPost(post);
 ---
 <article class="blog-card">
   <a class="blog-card-media" href={blogPath(lang, post.data.slug)} aria-label={post.data.title}>
-    {post.data.cover ? <img src={post.data.cover} alt={post.data.coverAlt ?? ""} loading="lazy" /> : <span class="blog-card-placeholder">IM<span>.</span></span>}
+    {cover?.kind === "image" ? <img src={cover.src} alt={cover.alt} loading="lazy" /> : cover?.kind === "sprite" ? <span class="blog-card-illustration" role="img" aria-label={cover.alt} style={`background-image:url('${cover.src}');background-position:${cover.position};background-size:400% 400%;`} /> : <span class="blog-card-placeholder">IM<span>.</span></span>}
   </a>
   <div class="blog-card-content">
     <div class="blog-meta"><span>{post.data.category}</span><span>{formatDate(post.data.pubDate, lang)}</span></div>

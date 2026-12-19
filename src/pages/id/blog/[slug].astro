@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import BlogLayout from "../../../layouts/BlogLayout.astro";
-import { blogPath, formatDate, publishedPosts, readingTime } from "../../../lib/blog";
+import { blogPath, coverForPost, formatDate, publishedPosts, readingTime } from "../../../lib/blog";
 
 const all = await getCollection("blog");
 const posts = publishedPosts(all, "id");
@@ -19,8 +19,9 @@ const translated = translations.find((item) => item.data.translationKey === post
 const related = posts.filter((item) => item.id !== post.id && (item.data.category === post.data.category || item.data.tags.some((tag) => post.data.tags.includes(tag)))).slice(0, 3);
 const minutes = readingTime(post.body ?? "");
 const canonical = `https://ivomahendra.github.io${blogPath("id", post.data.slug)}`;
+const cover = coverForPost(post);
 ---
-<BlogLayout lang="id" title={post.data.seoTitle ?? `${post.data.title} — Ivo Mahendra`} description={post.data.seoDescription ?? post.data.description} canonical={canonical} alternates={{ id: canonical, en: translated ? `https://ivomahendra.github.io${blogPath("en", translated.data.slug)}` : undefined }} languageHref={translated ? blogPath("en", translated.data.slug) : "/en/blog/"} ogType="article" image={post.data.cover} publishedTime={post.data.pubDate} modifiedTime={post.data.updatedDate}>
+<BlogLayout lang="id" title={post.data.seoTitle ?? `${post.data.title} — Ivo Mahendra`} description={post.data.seoDescription ?? post.data.description} canonical={canonical} alternates={{ id: canonical, en: translated ? `https://ivomahendra.github.io${blogPath("en", translated.data.slug)}` : undefined }} languageHref={translated ? blogPath("en", translated.data.slug) : "/en/blog/"} ogType="article" image={cover?.kind === "image" ? cover.src : undefined} publishedTime={post.data.pubDate} modifiedTime={post.data.updatedDate}>
   <main class="article-main wrap">
     <nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="/id/">Beranda</a><span>/</span><a href="/id/blog/">Blog</a><span>/</span><span>{post.data.category}</span></nav>
     <header class="article-header">
@@ -29,7 +30,8 @@ const canonical = `https://ivomahendra.github.io${blogPath("id", post.data.slug)
       <p class="article-description">{post.data.description}</p>
       <div class="article-byline"><span>{post.data.author}</span><span>{formatDate(post.data.pubDate, "id")}</span><span>{minutes} menit baca</span></div>
     </header>
-    {post.data.cover && <figure class="article-cover"><img src={post.data.cover} alt={post.data.coverAlt ?? ""} /><figcaption>{post.data.coverAlt}</figcaption></figure>}
+    {cover?.kind === "image" && <figure class="article-cover"><img src={cover.src} alt={cover.alt} /><figcaption>{cover.alt}</figcaption></figure>}
+    {cover?.kind === "sprite" && <figure class="article-cover"><div role="img" aria-label={cover.alt} style={"width:100%;aspect-ratio:16/9;background-image:url('" + cover.src + "');background-position:" + cover.position + ";background-size:400% 400%;"} /><figcaption>{cover.alt}</figcaption></figure>}
     <div class="article-layout">
       <aside class="article-toc"><p class="eyebrow">DAFTAR ISI</p><ul>{headings.filter((heading) => heading.depth <= 3).map((heading) => <li class={`toc-depth-${heading.depth}`}><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ul></aside>
       <article class="prose"><Content /></article>
